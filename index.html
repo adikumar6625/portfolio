@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aditya Kumar’s portfolio of backend engineering and applied machine learning projects.">
+<title>Aditya Kumar — Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="projects.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<header class="wrap masthead">
+<a href="#top" class="wordmark">✳ <span>Portfolio</span></a>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a></nav>
+</header>
+<main class="wrap">
+<section class="hero" aria-labelledby="intro">
+<div class="intro"><h1 id="intro">Aditya<br><em>Kumar</em></h1><p class="degree"><strong>B.Tech. in Computer Science and Engineering</strong><br>Birla Institute of Technology, Mesra<br><span>Expected graduation in 2028 · CGPA 9.45/10</span></p><p class="lede">I build backend services, full-stack apps, and projects that put machine learning to work.</p><a class="button" href="#projects">Explore projects <span aria-hidden="true">↘</span></a></div>
+<div class="art"><div class="photo"><div class="photo-image"><div class="portrait-fallback" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><span>✳</span></div><img class="portrait" data-src="portrait-paper.png" alt="Portrait of Aditya Kumar" width="1254" height="1254" hidden></div></div></div>
+</section>
+<section class="section" aria-labelledby="featured-heading">
+<div class="section-head"><h2 id="featured-heading">Featured work</h2><a href="#projects">View all projects ↘</a></div>
+<div id="featured" class="grid"></div>
+</section>
+<section class="section" id="nexus-flow" aria-labelledby="nexus-heading">
+<div class="section-head"><h2 id="nexus-heading">Inside Nexus</h2></div>
+<div class="architecture">
+<p class="architecture-intro">Follow a checkout or support request through the storefront’s services.</p>
+<div class="flow-controls" aria-label="Nexus request flows">
+<button class="filter" type="button" data-flow="checkout" aria-pressed="true">Place an order</button>
+<button class="filter" type="button" data-flow="support" aria-pressed="false">Ask about an order</button>
+<button class="filter" type="button" data-flow="general" aria-pressed="false">Ask a general question</button>
+</div>
+<ol class="flow-path" id="flow-path" aria-label="Request path">
+<li>React storefront</li><li>API gateway</li><li>Order service</li><li>Product service</li>
+</ol>
+<p class="flow-summary" id="flow-summary" role="status">The order service checks catalog prices and reserves tracked stock before saving the order.</p>
+</div>
+</section>
+<section class="section" id="projects" aria-labelledby="projects-heading">
+<div class="section-head"><h2 id="projects-heading">All projects</h2></div>
+<div id="filters" class="filters" aria-label="Filter projects"></div>
+<p id="results" class="sr-only" role="status"></p>
+<div id="collection" class="grid"></div>
+<noscript><p>Enable JavaScript to browse the project collection.</p></noscript>
+</section>
+<section class="section about" id="about" aria-labelledby="about-heading">
+<h2 id="about-heading">About me</h2>
+<p>I am Aditya Kumar, a computer science undergraduate at BIT Mesra. I build backend services and full-stack applications, with an interest in applied machine learning.</p>
+<ul class="skills" aria-label="Core skills"><li>Python</li><li>JavaScript</li><li>C++</li><li>Node.js</li><li>FastAPI</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li></ul>
+</section>
+<section class="section" id="experience" aria-labelledby="experience-heading">
+<div class="section-head"><h2 id="experience-heading">Experience</h2></div>
+<ol class="experience-timeline">
+<li class="milestone">
+  <p class="milestone-period"><time datetime="2024-08">August 2024</time> – present</p>
+  <div class="milestone-body">
+    <h3>B.Tech. in Computer Science and Engineering</h3>
+    <p class="milestone-org">Birla Institute of Technology, Mesra</p>
+    <p>Expected graduation in 2028 · CGPA 9.45/10</p>
+  </div>
+</li>
+<li class="milestone">
+  <p class="milestone-period"><time datetime="2026-08">August</time> – <time datetime="2026-10">October 2026</time></p>
+  <div class="milestone-body">
+    <h3>Software Development Intern</h3>
+    <p class="milestone-org">EasyToFind Edu Pvt. Ltd.</p>
+    <p>Built a Node.js and MongoDB platform for hostel listings and management, including nearby search, bookings, reviews, and listing approvals.</p>
+    <p class="milestone-result"><strong>50</strong><span>REST endpoints across owner, admin, and public features</span></p>
+  </div>
+</li>
+</ol>
+</section>
+</main>
+<footer class="wrap footer"><span>Aditya Kumar</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="project-dialog" aria-labelledby="detail-title"><form method="dialog"><button class="close" aria-label="Close project" autofocus>×</button></form><div id="detail"></div></dialog>
+</body>
+</html>
