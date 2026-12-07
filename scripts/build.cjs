@@ -1,0 +1,369 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = path.resolve(__dirname, "..");
+const projects = vm.runInNewContext(
+  fs.readFileSync(path.join(root, "projects.js"), "utf8") + "\nprojects;",
+);
+const config = vm.runInNewContext(
+  fs.readFileSync(path.join(root, "config.js"), "utf8") + "\nprofile;",
+);
+const stage = process.argv.includes("--stage");
+const output = stage ? path.join(root, "dist") : root;
+if (stage) config.resume = config.publicResume;
+else if (!fs.existsSync(path.join(root, config.resume || "")) || !config.resume)
+  config.resume = config.publicResume;
+const siteUrl = process.env.PORTFOLIO_SITE_URL || config.siteUrl;
+if (siteUrl) {
+  const base = new URL(siteUrl);
+  if (
+    base.protocol !== "https:" ||
+    base.username ||
+    base.password ||
+    base.search ||
+    base.hash
+  ) {
+    throw new Error(
+      "The production URL must be an HTTPS base URL without credentials, a query, or a fragment.",
+    );
+  }
+  config.siteUrl = base.href.replace(/\/?$/, "/");
+}
+if (stage && fs.existsSync(output)) {
+  const entry = fs.lstatSync(output);
+  if (
+    entry.isSymbolicLink() ||
+    !entry.isDirectory() ||
+    path.dirname(fs.realpathSync(output)) !== fs.realpathSync(root) ||
+    !fs.existsSync(path.join(output, ".nojekyll"))
+  )
+    throw new Error("dist is not an existing portfolio build directory.");
+  fs.rmSync(output, { recursive: true });
+}
+const publicAssets = new Set(["style.css", "app.js", "favicon.svg"]);
+const escape = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const save = (name, text) => {
+  const file = path.join(output, name);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+};
+if (stage) save(".nojekyll", "");
+const bootTheme = fs
+  .readFileSync(path.join(root, "scripts/theme-init.js"), "utf8")
+  .trim();
+const section = (id, label, title, content) =>
+  `<section class="section" id="${id}" aria-labelledby="${id}-title"><header class="section-title"><p class="label">${label}</p><h2 id="${id}-title">${title}</h2></header>${content}</section>`;
+const badges = (items) =>
+  `<ul class="badges">${items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`;
+const metrics = (items, name = "Project figures") =>
+  `<dl class="metrics" aria-label="${name}">${items.map(([value, label]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl>`;
+const contact = (key, label, cls = "") => {
+  const value = config[key];
+  if (!value) return "";
+  const url = key === "email" ? "mailto:" + value : value;
+  return `<a class="${cls}" data-command href="${escape(url)}"${key === "resume" ? " download" : ""}>${label}</a>`;
+};
+function optimizedImage(src) {
+  const webp = src.replace(/\.png$/, ".webp");
+  return fs.existsSync(path.join(root, webp)) ? webp : src;
+}
+function image(asset, prefix = "") {
+  const [src, alt] = asset;
+  const variant = optimizedImage(src);
+  publicAssets.add(variant);
+  const png = src.endsWith(".png")
+    ? fs.readFileSync(path.join(root, src))
+    : null;
+  const dimensions = png
+    ? [png.readUInt32BE(16), png.readUInt32BE(20)]
+    : asset.slice(2, 4);
+  if (!dimensions[0] || !dimensions[1])
+    throw new Error("Add image dimensions for " + src);
+  const [width, height] = dimensions;
+  return `<img src="${prefix}${variant}" alt="${escape(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
+}
+function links(project, caseLink = false) {
+  return `<div class="links">${caseLink ? `<a class="button" href="projects/${project.id}/index.html">Case study <span aria-hidden="true">↗</span></a>` : ""}<a href="${escape(project.source)}">GitHub</a>${project.demo ? `<a href="${escape(project.demo)}">${escape(project.demoLabel || "Live demo")}</a>` : ""}</div>`;
+}
+const evaluation = metrics(
+  projects[1].metrics,
+  "Documented linear regression evaluation",
+);
+const modelFigure = `<figure class="model-figure"><figcaption>Technical illustration · Model evaluation</figcaption>${evaluation}<p>Seven inputs → standardized features → predicted score</p></figure>`;
+function card(project) {
+  const featured = project.id === "nexus";
+  const visual = project.images
+    ? `<figure class="project-image ${project.id}"><div class="project-shot">${image(project.images[0])}</div><figcaption>${escape(project.images[0][1])}</figcaption></figure>`
+    : project.id === "report-card"
+      ? modelFigure
+      : "";
+  const notes = `<ul class="highlights">${project.highlights.map((line) => `<li>${escape(line)}</li>`).join("")}</ul>${badges(project.stack)}${featured ? '<a class="architecture-link" href="#nexus-flow">Explore the architecture ↓</a>' : ""}`;
+  return `<article class="project-card ${featured ? "flagship" : ""}" id="project-${project.id}"><div class="project-copy"><header><p class="label">${featured ? "Flagship project · " : ""}${escape(project.category)}</p><h3>${escape(project.title)}</h3><p class="subtitle">${escape(project.subtitle)}</p></header><p>${escape(project.intro)}</p>${project.metrics && project.images ? metrics(project.metrics) : ""}${links(project, true)}${featured ? "" : notes}</div>${visual}${featured ? `<div class="project-notes">${notes}</div>` : ""}</article>`;
+}
+function page({
+  title,
+  description,
+  prefix = "",
+  slug = "",
+  content,
+  home = false,
+}) {
+  const absolute =
+    config.siteUrl && new URL(slug, config.siteUrl.replace(/\/?$/, "/")).href;
+  const selectedProject = projects.find(
+    (project) => slug === "projects/" + project.id + "/",
+  );
+  const socialAsset = home
+    ? "portrait-paper.png"
+    : selectedProject.images?.[0]?.[0];
+  const socialAlt = home
+    ? "Portrait of Aditya Kumar"
+    : selectedProject.images?.[0]?.[1];
+  if (absolute && socialAsset) publicAssets.add(socialAsset);
+  const socialImage =
+    absolute && socialAsset
+      ? new URL(socialAsset, config.siteUrl.replace(/\/?$/, "/")).href
+      : "";
+  const graph = home
+    ? [
+        {
+          "@type": "Person",
+          name: "Aditya Kumar",
+          jobTitle: "Software Developer",
+          sameAs: [config.github, config.linkedin].filter(Boolean),
+        },
+        {
+          "@type": "WebSite",
+          name: "Aditya Kumar — Portfolio",
+          ...(absolute ? { url: absolute } : {}),
+        },
+      ]
+    : [
+        {
+          "@type": "SoftwareSourceCode",
+          name: title.split(" | ")[0],
+          description,
+          codeRepository: selectedProject.source,
+        },
+      ];
+  const nav = [
+    ["projects", "Work"],
+    ["experience", "Experience"],
+    ["skills", "Skills"],
+    ["about", "About"],
+    ["contact", "Contact"],
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)}</title>
+<meta name="description" content="${escape(description)}">
+<meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111713" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="${escape(title)}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:type" content="${home ? "website" : "article"}">
+<meta name="twitter:card" content="${socialImage ? "summary_large_image" : "summary"}">
+${socialImage ? `<meta property="og:image" content="${escape(socialImage)}"><meta name="twitter:image" content="${escape(socialImage)}"><meta property="og:image:alt" content="${escape(socialAlt)}"><meta name="twitter:image:alt" content="${escape(socialAlt)}">` : ""}
+<meta name="twitter:title" content="${escape(title)}">
+<meta name="twitter:description" content="${escape(description)}">
+${absolute ? `<link rel="canonical" href="${escape(absolute)}"><meta property="og:url" content="${escape(absolute)}">` : ""}
+<link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+<script>${bootTheme}</script>
+<link rel="preload" href="${prefix}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${prefix}fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${prefix}style.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>
+<script type="application/json" id="project-commands">${JSON.stringify(projects.map((project) => ["Open " + project.title, prefix + "projects/" + project.id + "/index.html"])).replaceAll("<", "\\u003c")}</script>
+<script defer src="${prefix}app.js"></script>
+</head>
+<body data-home="${prefix}index.html">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-inner">
+<a class="brand" data-command href="${home ? "#top" : prefix + "index.html"}" aria-label="Go to home"><span>AK</span> Aditya Kumar</a>
+<button id="menu-toggle" class="utility" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+<nav id="site-nav" aria-label="Main navigation">${nav.map(([id, name]) => `<a data-command href="${home ? "" : prefix + "index.html"}#${id}">${name}</a>`).join("")}${config.resume ? `<a href="${prefix}${escape(config.resume)}" download data-command>Resume</a>` : ""}</nav>
+<div class="utilities"><button class="utility" id="search-toggle" type="button" aria-label="Search portfolio" hidden><span aria-hidden="true">⌕</span></button><button class="utility" id="theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false" hidden>◐</button></div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">${content}</main>
+<footer class="wrap footer"><span>Aditya Kumar</span><a href="${home ? "#top" : prefix + "index.html"}">${home ? "Back to top ↑" : "Back to portfolio ↗"}</a></footer>
+<dialog id="command-dialog" aria-labelledby="command-title"><div class="dialog-head"><h2 id="command-title">Search portfolio</h2><form method="dialog"><button type="submit" class="utility" aria-label="Close search">×</button></form></div><label for="command-query" class="sr-only">Find a page or action</label><input id="command-query" type="search" placeholder="Find a page or action" autocomplete="off"><p class="label" id="command-help">↑ ↓ to move · Enter to open · Esc to close</p><ul id="command-results"></ul><p id="command-selection" class="sr-only" role="status"></p><p id="command-empty" role="status" hidden>No matching commands.</p></dialog>
+</body></html>\n`;
+}
+const architecture = `<div class="architecture"><div class="architecture-head"><p>Request-flow simulation</p><div id="flow-controls" class="links"></div></div><ol id="flow-path" class="flow-path"><li>React storefront</li><li>API gateway</li><li>Order service</li><li>Product service</li><li>PostgreSQL</li></ol><div class="flow-detail"><p id="flow-summary" role="status">The order service checks prices and reserves tracked stock through the product service before saving the order.</p><div id="flow-node" aria-live="polite" hidden></div></div><div id="flow-actions" class="links"></div><p class="architecture-index">Services: Auth · Product · Order · Support chat. Data and providers: PostgreSQL · MongoDB · Gemini API.</p><noscript><p>Support queries use the Order service for verified order status or Gemini for general questions.</p></noscript></div>`;
+const skillGroups = [
+  ["Languages", "C++ · C · Python · JavaScript", "report-card"],
+  ["Frontend", "HTML · CSS · React · Three.js", "nearest-reel"],
+  ["Backend", "Node.js · Express · FastAPI · Flask", "nexus"],
+  ["Databases", "PostgreSQL · MongoDB", "nexus"],
+  [
+    "Data science",
+    "NumPy · Pandas · Matplotlib · Jupyter Notebook",
+    "report-card",
+  ],
+  [
+    "Machine learning",
+    "Scikit-learn · Linear regression · TF-IDF · Cosine similarity",
+    "report-card",
+  ],
+  ["AI & authentication", "Google Gemini API · JWT authentication", "nexus"],
+  [
+    "Tools & DevOps",
+    "Git · GitHub · Docker · Docker Compose · VS Code",
+    "nexus",
+  ],
+  ["Cloud deployment", "Render · Vercel", "nexus"],
+  ["Architecture", "REST APIs · Microservices · API gateway", "nexus"],
+];
+const portrait = optimizedImage("portrait-paper.png");
+publicAssets.add(portrait);
+const hero = `<section id="top" class="hero"><div class="hero-copy"><p class="hero-name">Aditya Kumar</p><h1>Building scalable systems.<br><em>Turning ideas into software.</em></h1><p class="identity">Software Developer · Backend Engineering · Applied ML</p><p class="lede">Computer Science undergraduate at BIT Mesra with hands-on experience building microservices, REST APIs, full-stack applications, and machine learning systems.</p><div class="links"><a class="button" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>${contact("resume", "Download Resume", "button secondary")}</div><div class="links social">${contact("github", "GitHub")}${contact("linkedin", "LinkedIn")}${contact("email", "Email")}</div></div><figure class="portrait-card"><img src="${portrait}" alt="Aditya Kumar" width="1254" height="1254" fetchpriority="high"></figure></section>`;
+const internship = `<article class="experience"><header class="experience-heading"><p class="label"><time datetime="2026-08">August</time>–<time datetime="2026-10">October 2026</time></p><h3>Software Development Intern</h3><p class="subtitle">EasyToFind Edu Pvt. Ltd.</p></header><div class="experience-details"><ul class="highlights"><li>Developed a hostel discovery, booking, and management platform.</li><li>Implemented nearby hostel search and worked on bookings and reviews.</li><li>Contributed owner and admin features, including listing approvals.</li></ul>${badges(["Node.js", "MongoDB", "REST APIs"])}</div>${metrics([["50", "Internship REST endpoints"]])}</article>`;
+const education = `<div class="education"><article><p class="label">2024–2028 · Expected</p><h3>Birla Institute of Technology, Mesra</h3><p>B.Tech. in Computer Science and Engineering</p><p><strong>9.45/10</strong> CGPA</p><p>Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Data Analysis, and Computer Networks.</p><h3>Delhi Public School, Lagma</h3><p>Class XII, CBSE · 2023 · 92.2%</p></article><article><h3>Achievements</h3><ul class="highlights"><li>500+ data structures and algorithms problems solved</li><li>Participated in HackOn with Amazon 6.0 and Smart India Hackathon 2025.</li><li>Took part in the college Athletic Meet and CPL in 2025 and 2026.</li></ul></article></div>`;
+const activity = `<ul class="activity-list" id="repository-list" data-github="${escape(config.github)}">${projects.map((p) => `<li><a href="${escape(p.source)}">${escape(p.title)}</a><span>${escape(p.subtitle)}</span><span class="repository-date" hidden></span></li>`).join("")}</ul><div class="links"><a href="${escape(config.github)}">View GitHub profile ↗</a>${config.codingProfiles.map(({ name, url }) => `<a href="${escape(url)}">${escape(name)}</a>`).join("")}<button class="utility" id="load-updates" type="button" hidden>Check repository updates</button></div><p id="activity-status" role="status"></p>`;
+const nexusMetrics = projects.find((project) => project.id === "nexus").metrics;
+const homeContent =
+  hero +
+  section(
+    "highlights",
+    "Engineering highlights",
+    "The work in numbers",
+    metrics(
+      [
+        ["9.45/10", "Academic CGPA"],
+        ["50", "Internship REST endpoints"],
+        [nexusMetrics[0][0], "Nexus services"],
+        [nexusMetrics[1][0], "Nexus application endpoints"],
+        [String(projects.length), "Selected projects"],
+        ["2028", "Expected graduation"],
+      ],
+      "Engineering highlights",
+    ),
+  ) +
+  section(
+    "projects",
+    "Backend, full stack &amp; applied ML",
+    "Selected projects",
+    `<div class="bento">${projects.map(card).join("")}</div>`,
+  ) +
+  section("nexus-flow", "Architecture explorer", "Inside Nexus", architecture) +
+  section("experience", "Internship", "Professional experience", internship) +
+  section(
+    "skills",
+    "Languages, frameworks &amp; tools",
+    "Technical skills",
+    `<div class="skill-grid">${skillGroups.map(([name, tools, id]) => `<article><h3>${name}</h3><p>${tools}</p><a href="projects/${id}/index.html">${escape(projects.find((project) => project.id === id).title)} <span aria-hidden="true">↗</span></a></article>`).join("")}</div>`,
+  ) +
+  section("education", "Education & achievements", "At BIT Mesra", education) +
+  section(
+    "about",
+    "About me",
+    "How I approach a build",
+    '<p class="lede">I’m a computer science undergraduate who enjoys working out how an application should store data, expose it through an API, and explain what it does to the person using it. My projects span commerce services, student score prediction, and movie recommendations.</p>',
+  ) +
+  section("activity", "Developer activity", "Selected repositories", activity) +
+  section(
+    "contact",
+    "Contact",
+    "Let’s talk software",
+    `<p class="lede">I’m interested in software engineering internships and conversations about backend systems and applied machine learning.</p><div class="links">${contact("github", "GitHub", "button")}${contact("linkedin", "LinkedIn", "button secondary")}${contact("email", "Email", "button secondary")}${contact("resume", "Download Resume", "button secondary")}</div>`,
+  );
+save(
+  "index.html",
+  page({
+    title:
+      "Aditya Kumar — Software Developer | Backend Engineering & Applied AI",
+    description:
+      "Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience.",
+    content: homeContent,
+    home: true,
+  }),
+);
+for (const project of projects) {
+  const prefix = "../../";
+  const gallery = project.images
+    ? `<section class="section"><h2>Screenshots</h2><div class="gallery">${project.images.map((asset) => `<figure><a data-gallery href="${prefix}${optimizedImage(asset[0])}">${image(asset, prefix)}</a><figcaption>${escape(asset[1])}</figcaption></figure>`).join("")}</div><dialog id="gallery-dialog" aria-label="Project screenshot viewer"><div class="dialog-head"><p id="gallery-position" role="status"></p><form method="dialog"><button class="utility" aria-label="Close screenshot">×</button></form></div><figure><img id="gallery-image" src="${prefix}${optimizedImage(project.images[0][0])}" alt="" loading="lazy" hidden><figcaption id="gallery-caption"></figcaption></figure><div class="links"><button class="utility" id="gallery-prev">Previous</button><button class="utility" id="gallery-next">Next</button></div></dialog></section>`
+    : "";
+  const visual =
+    project.id === "report-card"
+      ? modelFigure
+      : project.id === "nearest-reel"
+        ? '<figure class="model-figure"><figcaption>Illustrative example · Vector similarity</figcaption><svg viewBox="0 0 260 130" role="img" aria-label="Two movie vectors. Movie A is closer in direction to the taste profile than Movie B."><path d="M22 108H248M22 108V12" stroke="currentColor" fill="none" opacity=".3"/><path d="M22 108L207 36" stroke="currentColor" stroke-width="3"/><path d="M22 108L209 62" stroke="currentColor" stroke-dasharray="4 3" stroke-width="3"/><path d="M22 108L78 23" stroke="currentColor" opacity=".5" stroke-width="3"/><g fill="currentColor" font-size="11"><text x="147" y="28">Taste profile</text><text x="211" y="64">A</text><text x="82" y="23">B</text></g></svg><p>Movie A ranks higher in this illustration because its vector points closer to the taste profile. This example uses conceptual vectors.</p></figure>'
+        : "";
+  const content = `<article class="case"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#projects">Work</a><span aria-hidden="true">/</span><span aria-current="page">${escape(project.title)}</span></nav><header class="case-header"><p class="label">${escape(project.category)}</p><h1>${escape(project.title)} <em>${escape(project.subtitle)}</em></h1><p class="lede">${escape(project.intro)}</p>${links(project)}${project.demoNote ? `<p class="lede">${escape(project.demoNote)}</p>` : ""}${badges(project.stack)}</header>${project.id === "nexus" ? `<figure class="case-cover">${image(project.images[0], prefix)}</figure>${metrics(project.metrics)}<div class="links"><a href="../../index.html#nexus-flow">Open the architecture explorer ↗</a></div>` : ""}${visual}<div class="case-sections">${project.sections.map(([heading, copy]) => `<section><h2>${escape(heading)}</h2><p>${escape(copy)}</p></section>`).join("")}</div>${
+    project.id === "report-card"
+      ? `<section class="section"><h2>API reference</h2><p>Documentation only. These examples describe the local FastAPI service. The site does not send API requests.</p>
+<details><summary><code>GET /api/health</code></summary><p>Liveness check. No authentication, parameters, or request body.</p><pre data-curl>curl http://localhost:8000/api/health</pre></details>
+<details><summary><code>GET /api/model-info</code></summary><p>Returns evaluation metrics, coefficients, and feature ranges. No authentication or request body.</p><pre data-curl>curl http://localhost:8000/api/model-info</pre></details>
+<details><summary><code>POST /api/predict</code></summary><p>All seven feature values are required. A course ID is optional. Predicting requires no login. Saving requires a signed-in user who owns the course.</p>
+<h3>Example request</h3><pre data-curl>curl http://localhost:8000/api/predict -H 'Content-Type: application/json' --data '{"hours_studied":5,"previous_score":75,"sample_papers_solved":3,"attendance_pct":90,"parental_support":2,"sleep_hours":7,"extracurricular":1}'</pre>
+<h3>Illustrative response</h3><p>The values below illustrate the response shape.</p><pre>{
+  "predicted_score": 76.0,
+  "grade": "B",
+  "contribution_breakdown": {"hours_studied": 0.5},
+  "recommendations": [],
+  "saved": false
+}</pre><a href="https://github.com/adikumar6625/student-performance-predictor">Read the API contract in the repository ↗</a></details></section>`
+      : ""
+  }${gallery}</article>`;
+  save(
+    `projects/${project.id}/index.html`,
+    page({
+      title: `${project.title} — ${project.subtitle} | Aditya Kumar`,
+      description: project.intro,
+      prefix,
+      slug: `projects/${project.id}/`,
+      content,
+    }),
+  );
+}
+if (config.siteUrl) {
+  const base = config.siteUrl.replace(/\/?$/, "/");
+  const urls = [
+    "",
+    ...projects.map((project) => `projects/${project.id}/`),
+  ].map((slug) => `<url><loc>${escape(new URL(slug, base).href)}</loc></url>`);
+  save(
+    "sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`,
+  );
+  save(
+    "robots.txt",
+    `User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", base).href}\n`,
+  );
+} else {
+  fs.rmSync(path.join(output, "sitemap.xml"), { force: true });
+  save("robots.txt", "User-agent: *\nAllow: /\n");
+}
+if (stage) {
+  if (config.resume) publicAssets.add(config.resume);
+  for (const font of fs.readdirSync(path.join(root, "fonts"))) {
+    if (/\.(woff2|OFL\.txt)$/.test(font)) publicAssets.add("fonts/" + font);
+  }
+  for (const asset of publicAssets) {
+    const source = path.resolve(root, asset);
+    if (
+      !source.startsWith(root + path.sep) ||
+      !fs.lstatSync(source).isFile() ||
+      !fs.realpathSync(source).startsWith(fs.realpathSync(root) + path.sep)
+    ) {
+      throw new Error("Invalid public asset: " + asset);
+    }
+    const destination = path.resolve(output, asset);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.copyFileSync(source, destination);
+  }
+}
+console.log(
+  "Built portfolio and " +
+    projects.length +
+    " case studies" +
+    (stage ? " in dist." : "."),
+);

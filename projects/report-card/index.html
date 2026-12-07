@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report Card — Student Performance Predictor | Aditya Kumar</title>
+    <meta
+      name="description"
+      content="A React and FastAPI app that predicts student scores and explains how inputs contribute to the prediction."
+    />
+    <meta
+      name="theme-color"
+      content="#f7f3e9"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#111713"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      property="og:title"
+      content="Report Card — Student Performance Predictor | Aditya Kumar"
+    />
+    <meta
+      property="og:description"
+      content="A React and FastAPI app that predicts student scores and explains how inputs contribute to the prediction."
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+
+    <meta
+      name="twitter:title"
+      content="Report Card — Student Performance Predictor | Aditya Kumar"
+    />
+    <meta
+      name="twitter:description"
+      content="A React and FastAPI app that predicts student scores and explains how inputs contribute to the prediction."
+    />
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "dark" || theme === "light")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link
+      rel="preload"
+      href="../../fonts/instrument-serif-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/instrument-serif-latin-400-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Report Card — Student Performance Predictor",
+            "description": "A React and FastAPI app that predicts student scores and explains how inputs contribute to the prediction.",
+            "codeRepository": "https://github.com/adikumar6625/student-performance-predictor"
+          }
+        ]
+      }
+    </script>
+    <script type="application/json" id="project-commands">
+      [
+        ["Open Nexus", "../../projects/nexus/index.html"],
+        ["Open Report Card", "../../projects/report-card/index.html"],
+        ["Open Nearest Reel", "../../projects/nearest-reel/index.html"]
+      ]
+    </script>
+    <script defer src="../../app.js"></script>
+  </head>
+  <body data-home="../../index.html">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap nav-inner">
+        <a
+          class="brand"
+          data-command
+          href="../../index.html"
+          aria-label="Go to home"
+          ><span>AK</span> Aditya Kumar</a
+        >
+        <button
+          id="menu-toggle"
+          class="utility"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          Menu
+        </button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a data-command href="../../index.html#projects">Work</a
+          ><a data-command href="../../index.html#experience">Experience</a
+          ><a data-command href="../../index.html#skills">Skills</a
+          ><a data-command href="../../index.html#about">About</a
+          ><a data-command href="../../index.html#contact">Contact</a
+          ><a
+            href="../../documents/aditya-kumar-resume.pdf"
+            download
+            data-command
+            >Resume</a
+          >
+        </nav>
+        <div class="utilities">
+          <button
+            class="utility"
+            id="search-toggle"
+            type="button"
+            aria-label="Search portfolio"
+            hidden
+          >
+            <span aria-hidden="true">⌕</span></button
+          ><button
+            class="utility"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark theme"
+            aria-pressed="false"
+            hidden
+          >
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <article class="case">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a><span aria-hidden="true">/</span
+          ><a href="../../index.html#projects">Work</a
+          ><span aria-hidden="true">/</span
+          ><span aria-current="page">Report Card</span>
+        </nav>
+        <header class="case-header">
+          <p class="label">Applied machine learning · Full stack</p>
+          <h1>Report Card <em>Student Performance Predictor</em></h1>
+          <p class="lede">
+            A React and FastAPI app that predicts student scores and explains
+            how inputs contribute to the prediction.
+          </p>
+          <div class="links">
+            <a
+              href="https://github.com/adikumar6625/student-performance-predictor"
+              >GitHub</a
+            ><a href="https://student-performance-predictor-ruddy.vercel.app/"
+              >Hosted frontend</a
+            >
+          </div>
+          <p class="lede">
+            The hosted frontend and backend health endpoint responded. Hosted
+            predictions were not tested. The screenshot shows the app running
+            locally with sample inputs.
+          </p>
+          <ul class="badges">
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>Scikit-learn</li>
+            <li>FastAPI</li>
+            <li>React</li>
+            <li>PostgreSQL</li>
+            <li>Docker</li>
+          </ul>
+        </header>
+        <figure class="model-figure">
+          <figcaption>Technical illustration · Model evaluation</figcaption>
+          <dl
+            class="metrics"
+            aria-label="Documented linear regression evaluation"
+          >
+            <div>
+              <dt>R²</dt>
+              <dd>0.7321</dd>
+            </div>
+            <div>
+              <dt>MAE</dt>
+              <dd>4.48</dd>
+            </div>
+            <div>
+              <dt>RMSE</dt>
+              <dd>5.71</dd>
+            </div>
+          </dl>
+          <p>Seven inputs → standardized features → predicted score</p>
+        </figure>
+        <div class="case-sections">
+          <section>
+            <h2>Problem and solution</h2>
+            <p>
+              Estimate a student score from structured inputs and show how each
+              input contributes. The app pairs a regression model with a React
+              dashboard and recommendation view.
+            </p>
+          </section>
+          <section>
+            <h2>My contribution</h2>
+            <p>
+              Prepared 1,000 cleaned records, trained the regression model,
+              built the FastAPI backend, and stored prediction histories in
+              PostgreSQL.
+            </p>
+          </section>
+          <section>
+            <h2>Preprocessing and model selection</h2>
+            <p>
+              The project generator produces synthetic student records for
+              reproducible experiments. Preprocessing removes duplicates,
+              handles missing values, and selects seven standardized features.
+              Evaluation uses an 80/20 train-test split.
+            </p>
+          </section>
+          <section>
+            <h2>Architecture and prediction flow</h2>
+            <p>
+              The React dashboard submits seven values to FastAPI. The API runs
+              inference and returns a score, letter grade, and per-feature
+              contributions. Saved prediction histories use PostgreSQL.
+            </p>
+          </section>
+          <section>
+            <h2>Design decisions and evaluation</h2>
+            <p>
+              The holdout evaluation reported an R² of 0.7321, MAE of 4.48, and
+              RMSE of 5.71. Five-fold cross-validation yielded a mean R² of
+              0.6839 (±0.038). Linear regression exposes coefficients for the
+              contribution and recommendation views.
+            </p>
+          </section>
+          <section>
+            <h2>Limitations and future exploration</h2>
+            <p>
+              The evaluation uses synthetic student data. The results do not
+              establish accuracy for real students, and coefficients describe
+              associations rather than effects of intervention. Future work
+              could compare nonlinear models and validate on independently
+              collected cohorts.
+            </p>
+          </section>
+        </div>
+        <section class="section">
+          <h2>API reference</h2>
+          <p>
+            Documentation only. These examples describe the local FastAPI
+            service. The site does not send API requests.
+          </p>
+          <details>
+            <summary><code>GET /api/health</code></summary>
+            <p>
+              Liveness check. No authentication, parameters, or request body.
+            </p>
+            <pre data-curl>curl http://localhost:8000/api/health</pre>
+          </details>
+          <details>
+            <summary><code>GET /api/model-info</code></summary>
+            <p>
+              Returns evaluation metrics, coefficients, and feature ranges. No
+              authentication or request body.
+            </p>
+            <pre data-curl>curl http://localhost:8000/api/model-info</pre>
+          </details>
+          <details>
+            <summary><code>POST /api/predict</code></summary>
+            <p>
+              All seven feature values are required. A course ID is optional.
+              Predicting requires no login. Saving requires a signed-in user who
+              owns the course.
+            </p>
+            <h3>Example request</h3>
+            <pre data-curl>
+curl http://localhost:8000/api/predict -H 'Content-Type: application/json' --data '{"hours_studied":5,"previous_score":75,"sample_papers_solved":3,"attendance_pct":90,"parental_support":2,"sleep_hours":7,"extracurricular":1}'</pre
+            >
+            <h3>Illustrative response</h3>
+            <p>The values below illustrate the response shape.</p>
+            <pre>
+{
+  "predicted_score": 76.0,
+  "grade": "B",
+  "contribution_breakdown": {"hours_studied": 0.5},
+  "recommendations": [],
+  "saved": false
+}</pre
+            >
+            <a
+              href="https://github.com/adikumar6625/student-performance-predictor"
+              >Read the API contract in the repository ↗</a
+            >
+          </details>
+        </section>
+        <section class="section">
+          <h2>Screenshots</h2>
+          <div class="gallery">
+            <figure>
+              <a data-gallery href="../../images/report-card.webp"
+                ><img
+                  src="../../images/report-card.webp"
+                  alt="Report Card guest dashboard showing a prediction for sample inputs"
+                  width="1440"
+                  height="1050"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption>
+                Report Card guest dashboard showing a prediction for sample
+                inputs
+              </figcaption>
+            </figure>
+          </div>
+          <dialog id="gallery-dialog" aria-label="Project screenshot viewer">
+            <div class="dialog-head">
+              <p id="gallery-position" role="status"></p>
+              <form method="dialog">
+                <button class="utility" aria-label="Close screenshot">×</button>
+              </form>
+            </div>
+            <figure>
+              <img
+                id="gallery-image"
+                src="../../images/report-card.webp"
+                alt=""
+                loading="lazy"
+                hidden
+              />
+              <figcaption id="gallery-caption"></figcaption>
+            </figure>
+            <div class="links">
+              <button class="utility" id="gallery-prev">Previous</button
+              ><button class="utility" id="gallery-next">Next</button>
+            </div>
+          </dialog>
+        </section>
+      </article>
+    </main>
+    <footer class="wrap footer">
+      <span>Aditya Kumar</span
+      ><a href="../../index.html">Back to portfolio ↗</a>
+    </footer>
+    <dialog id="command-dialog" aria-labelledby="command-title">
+      <div class="dialog-head">
+        <h2 id="command-title">Search portfolio</h2>
+        <form method="dialog">
+          <button type="submit" class="utility" aria-label="Close search">
+            ×
+          </button>
+        </form>
+      </div>
+      <label for="command-query" class="sr-only">Find a page or action</label
+      ><input
+        id="command-query"
+        type="search"
+        placeholder="Find a page or action"
+        autocomplete="off"
+      />
+      <p class="label" id="command-help">
+        ↑ ↓ to move · Enter to open · Esc to close
+      </p>
+      <ul id="command-results"></ul>
+      <p id="command-selection" class="sr-only" role="status"></p>
+      <p id="command-empty" role="status" hidden>No matching commands.</p>
+    </dialog>
+  </body>
+</html>

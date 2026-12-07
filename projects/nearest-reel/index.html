@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nearest Reel — Movie Recommendation Engine | Aditya Kumar</title>
+    <meta
+      name="description"
+      content="A content-based movie recommender with fuzzy search, multi-movie taste profiles, and a Three.js interface."
+    />
+    <meta
+      name="theme-color"
+      content="#f7f3e9"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#111713"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      property="og:title"
+      content="Nearest Reel — Movie Recommendation Engine | Aditya Kumar"
+    />
+    <meta
+      property="og:description"
+      content="A content-based movie recommender with fuzzy search, multi-movie taste profiles, and a Three.js interface."
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+
+    <meta
+      name="twitter:title"
+      content="Nearest Reel — Movie Recommendation Engine | Aditya Kumar"
+    />
+    <meta
+      name="twitter:description"
+      content="A content-based movie recommender with fuzzy search, multi-movie taste profiles, and a Three.js interface."
+    />
+
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "dark" || theme === "light")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link
+      rel="preload"
+      href="../../fonts/instrument-serif-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../../fonts/instrument-serif-latin-400-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Nearest Reel — Movie Recommendation Engine",
+            "description": "A content-based movie recommender with fuzzy search, multi-movie taste profiles, and a Three.js interface.",
+            "codeRepository": "https://github.com/adikumar6625/Movie-Recommender"
+          }
+        ]
+      }
+    </script>
+    <script type="application/json" id="project-commands">
+      [
+        ["Open Nexus", "../../projects/nexus/index.html"],
+        ["Open Report Card", "../../projects/report-card/index.html"],
+        ["Open Nearest Reel", "../../projects/nearest-reel/index.html"]
+      ]
+    </script>
+    <script defer src="../../app.js"></script>
+  </head>
+  <body data-home="../../index.html">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap nav-inner">
+        <a
+          class="brand"
+          data-command
+          href="../../index.html"
+          aria-label="Go to home"
+          ><span>AK</span> Aditya Kumar</a
+        >
+        <button
+          id="menu-toggle"
+          class="utility"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          Menu
+        </button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a data-command href="../../index.html#projects">Work</a
+          ><a data-command href="../../index.html#experience">Experience</a
+          ><a data-command href="../../index.html#skills">Skills</a
+          ><a data-command href="../../index.html#about">About</a
+          ><a data-command href="../../index.html#contact">Contact</a
+          ><a
+            href="../../documents/aditya-kumar-resume.pdf"
+            download
+            data-command
+            >Resume</a
+          >
+        </nav>
+        <div class="utilities">
+          <button
+            class="utility"
+            id="search-toggle"
+            type="button"
+            aria-label="Search portfolio"
+            hidden
+          >
+            <span aria-hidden="true">⌕</span></button
+          ><button
+            class="utility"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark theme"
+            aria-pressed="false"
+            hidden
+          >
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <article class="case">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">Home</a><span aria-hidden="true">/</span
+          ><a href="../../index.html#projects">Work</a
+          ><span aria-hidden="true">/</span
+          ><span aria-current="page">Nearest Reel</span>
+        </nav>
+        <header class="case-header">
+          <p class="label">Applied machine learning · Recommendations</p>
+          <h1>Nearest Reel <em>Movie Recommendation Engine</em></h1>
+          <p class="lede">
+            A content-based movie recommender with fuzzy search, multi-movie
+            taste profiles, and a Three.js interface.
+          </p>
+          <div class="links">
+            <a href="https://github.com/adikumar6625/Movie-Recommender"
+              >GitHub</a
+            ><a href="https://adikumar6625.github.io/Movie-Recommender/"
+              >Live demo</a
+            >
+          </div>
+          <ul class="badges">
+            <li>Python</li>
+            <li>Flask</li>
+            <li>Scikit-learn</li>
+            <li>JavaScript</li>
+            <li>Three.js</li>
+          </ul>
+        </header>
+        <figure class="model-figure">
+          <figcaption>Illustrative example · Vector similarity</figcaption>
+          <svg
+            viewBox="0 0 260 130"
+            role="img"
+            aria-label="Two movie vectors. Movie A is closer in direction to the taste profile than Movie B."
+          >
+            <path
+              d="M22 108H248M22 108V12"
+              stroke="currentColor"
+              fill="none"
+              opacity=".3"
+            />
+            <path d="M22 108L207 36" stroke="currentColor" stroke-width="3" />
+            <path
+              d="M22 108L209 62"
+              stroke="currentColor"
+              stroke-dasharray="4 3"
+              stroke-width="3"
+            />
+            <path
+              d="M22 108L78 23"
+              stroke="currentColor"
+              opacity=".5"
+              stroke-width="3"
+            />
+            <g fill="currentColor" font-size="11">
+              <text x="147" y="28">Taste profile</text>
+              <text x="211" y="64">A</text>
+              <text x="82" y="23">B</text>
+            </g>
+          </svg>
+          <p>
+            Movie A ranks higher in this illustration because its vector points
+            closer to the taste profile. This example uses conceptual vectors.
+          </p>
+        </figure>
+        <div class="case-sections">
+          <section>
+            <h2>Problem and solution</h2>
+            <p>
+              Find movies similar to one or more favorites. Content features
+              make suggestions possible without requiring a viewer-rating
+              history.
+            </p>
+          </section>
+          <section>
+            <h2>My contribution</h2>
+            <p>
+              Built the Flask recommendation API with fuzzy search, multi-movie
+              taste profiles, and optional API-key authentication. Implemented
+              the Three.js frontend with generative poster art and 3D
+              interactions.
+            </p>
+          </section>
+          <section>
+            <h2>Feature engineering</h2>
+            <p>
+              Genre, cast, director, and plot contribute weighted features.
+              TF-IDF represents the resulting movie descriptions as sparse
+              vectors and gives distinctive terms more weight.
+            </p>
+          </section>
+          <section>
+            <h2>Architecture and matching flow</h2>
+            <p>
+              The frontend searches titles through Flask. Fuzzy matching
+              resolves approximate names. Selected movies shape a taste profile,
+              and cosine similarity ranks catalog vectors against that profile.
+            </p>
+          </section>
+          <section>
+            <h2>Design decisions and results</h2>
+            <p>
+              Cosine similarity compares vector direction. A multi-title profile
+              can represent a mix of interests. The documented result is a
+              working content-based workflow, with no measured ranking-quality
+              score supplied. The frontend is deployed through GitHub Pages with
+              automated CI/CD.
+            </p>
+          </section>
+          <section>
+            <h2>Limitations and future exploration</h2>
+            <p>
+              Incomplete catalog metadata can weaken matches, and similarity may
+              favor familiar titles. Evaluate rankings on held-out preferences
+              and explore diversity-aware reranking.
+            </p>
+          </section>
+        </div>
+        <section class="section">
+          <h2>Screenshots</h2>
+          <div class="gallery">
+            <figure>
+              <a data-gallery href="../../images/nearest-reel.webp"
+                ><img
+                  src="../../images/nearest-reel.webp"
+                  alt="Nearest Reel movie recommendation interface"
+                  width="1280"
+                  height="1400"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption>
+                Nearest Reel movie recommendation interface
+              </figcaption>
+            </figure>
+          </div>
+          <dialog id="gallery-dialog" aria-label="Project screenshot viewer">
+            <div class="dialog-head">
+              <p id="gallery-position" role="status"></p>
+              <form method="dialog">
+                <button class="utility" aria-label="Close screenshot">×</button>
+              </form>
+            </div>
+            <figure>
+              <img
+                id="gallery-image"
+                src="../../images/nearest-reel.webp"
+                alt=""
+                loading="lazy"
+                hidden
+              />
+              <figcaption id="gallery-caption"></figcaption>
+            </figure>
+            <div class="links">
+              <button class="utility" id="gallery-prev">Previous</button
+              ><button class="utility" id="gallery-next">Next</button>
+            </div>
+          </dialog>
+        </section>
+      </article>
+    </main>
+    <footer class="wrap footer">
+      <span>Aditya Kumar</span
+      ><a href="../../index.html">Back to portfolio ↗</a>
+    </footer>
+    <dialog id="command-dialog" aria-labelledby="command-title">
+      <div class="dialog-head">
+        <h2 id="command-title">Search portfolio</h2>
+        <form method="dialog">
+          <button type="submit" class="utility" aria-label="Close search">
+            ×
+          </button>
+        </form>
+      </div>
+      <label for="command-query" class="sr-only">Find a page or action</label
+      ><input
+        id="command-query"
+        type="search"
+        placeholder="Find a page or action"
+        autocomplete="off"
+      />
+      <p class="label" id="command-help">
+        ↑ ↓ to move · Enter to open · Esc to close
+      </p>
+      <ul id="command-results"></ul>
+      <p id="command-selection" class="sr-only" role="status"></p>
+      <p id="command-empty" role="status" hidden>No matching commands.</p>
+    </dialog>
+  </body>
+</html>
