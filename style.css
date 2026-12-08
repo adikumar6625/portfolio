@@ -392,11 +392,11 @@ button {
   align-content: start;
   min-width: 0;
 }
-.project-copy h3 {
+.project-copy h4 {
   font-size: clamp(2.3rem, 4.2vw, 3.85rem);
   margin: 0.28rem 0 0.2rem;
 }
-.flagship .project-copy h3 {
+.flagship .project-copy h4 {
   font-size: clamp(3.35rem, 7.6vw, 6.8rem);
   line-height: 0.87;
   margin: 0.38rem 0 0.45rem;
@@ -725,7 +725,7 @@ button {
   border-top: 1px solid var(--line);
   padding: 1.25rem 0 2rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.5rem;
 }
 .case {

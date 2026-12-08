@@ -10,7 +10,7 @@ async function compile() {
     build({
       absWorkingDir: root,
       entryPoints: [path.join(root, "visuals/motion.js")],
-      outfile: path.join(generated, "motion.js"),
+      outfile: path.join(generated, "motion.min.js"),
       bundle: true,
       minify: true,
       legalComments: "none",
@@ -20,7 +20,7 @@ async function compile() {
     build({
       absWorkingDir: root,
       entryPoints: [path.join(root, "visuals/scenes.js")],
-      outfile: path.join(generated, "scenes.js"),
+      outfile: path.join(generated, "scenes.min.js"),
       bundle: true,
       minify: true,
       legalComments: "none",

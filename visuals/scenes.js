@@ -43,7 +43,7 @@ const mesh = (geometry, color, roughness = 0.34) =>
     geometry,
     new MeshStandardMaterial({ color, roughness, metalness: 0.36 }),
   );
-function edge(model, color, opacity = 0.5) {
+function addWireframeEdges(model, color, opacity = 0.5) {
   model.add(
     new LineSegments(
       new EdgesGeometry(model.geometry),
@@ -58,7 +58,7 @@ function dispose(group) {
     object.material?.dispose();
   });
 }
-function lattice(size, divisions) {
+function createFloorGrid(size, divisions) {
   const group = new Group();
   const marks = [];
   for (let i = 0; i <= divisions; i++) {
@@ -93,10 +93,10 @@ function lattice(size, divisions) {
   return group;
 }
 
-function heroModel(group) {
+function createEngineeringCore(group) {
   const assembly = new Group();
   group.add(assembly);
-  const base = lattice(8.5, 16);
+  const base = createFloorGrid(8.5, 16);
   base.position.y = -1.46;
   group.add(base);
   for (const [i, radius] of [1.23, 1.59, 1.97].entries()) {
@@ -113,7 +113,7 @@ function heroModel(group) {
     arc.rotation.set(i * 0.52 + 0.35, 0.55 + i * 0.7, i * 1.35);
     assembly.add(arc);
   }
-  const cradle = edge(mesh(new OctahedronGeometry(1.12), metal), cool, 0.82);
+  const cradle = addWireframeEdges(mesh(new OctahedronGeometry(1.12), metal), cool, 0.82);
   cradle.scale.set(1, 0.86, 1);
   assembly.add(cradle);
   const shader = new ShaderMaterial({
@@ -185,11 +185,11 @@ const recommendations = [
 ];
 const recommendationTracks = { story: [1, 2, 4], people: [2, 3, 5] };
 
-function orbitModel(group, options, labels) {
+function createConstellation(group, options, labels) {
   const items = options === "skills" ? skills : recommendations;
   const tracks = options === "skills" ? skillTracks : recommendationTracks;
   const anchors = [];
-  const hub = edge(mesh(new IcosahedronGeometry(0.34, 0), metal), acid);
+  const hub = addWireframeEdges(mesh(new IcosahedronGeometry(0.34, 0), metal), acid);
   group.add(hub);
   const nodes = items.map(([text, key], index) => {
     const ringIndex = options === "reel" ? index - 1 : index;
@@ -204,7 +204,7 @@ function orbitModel(group, options, labels) {
             Math.sin(angle) * radius * 0.6,
             Math.sin(angle * 2) * 0.43,
           );
-    const node = edge(
+    const node = addWireframeEdges(
       mesh(
         new IcosahedronGeometry(
           index === 0 && options === "reel" ? 0.36 : 0.19,
@@ -222,7 +222,7 @@ function orbitModel(group, options, labels) {
     anchors.push({ node, text });
     return { node, route };
   });
-  const floor = lattice(8, 14);
+  const floor = createFloorGrid(8, 14);
   floor.position.y = -1.75;
   group.add(floor);
   labels(anchors);
@@ -247,10 +247,10 @@ function orbitModel(group, options, labels) {
   };
 }
 
-function flowModel(group, labels) {
+function createRequestFlow(group, labels) {
   const diagram = new Group();
   group.add(diagram);
-  const base = lattice(9.2, 18);
+  const base = createFloorGrid(9.2, 18);
   base.position.y = -1.32;
   group.add(base);
   let state = "";
@@ -260,7 +260,7 @@ function flowModel(group, labels) {
   let selected = -1;
   let active = 0;
   let replaying = false;
-  function routeState(steps, index, total, replay) {
+  function updateRequestFlow(steps, index, total, replay) {
     const next = steps.map((step) => step.key).join(" ");
     if (next !== state) {
       dispose(diagram);
@@ -278,7 +278,7 @@ function flowModel(group, labels) {
           gemini: () => new IcosahedronGeometry(0.39),
         };
         const geometry = shapes[key]();
-        const node = edge(mesh(geometry, metal), cool, 0.84);
+        const node = addWireframeEdges(mesh(geometry, metal), cool, 0.84);
         const checkout = steps.some((step) => step.key === "product");
         const x = checkout
           ? [-2.3, -1.2, -0.1, 1.72, 1.72][i]
@@ -330,7 +330,7 @@ function flowModel(group, labels) {
     get nodes() {
       return nodes;
     },
-    routeState,
+    updateRequestFlow,
     get focusX() {
       return nodes[selected]?.position.x || 0;
     },
@@ -385,7 +385,7 @@ export function mount(host, { onPick } = {}) {
   let lastTick = 0;
   const listeners = new AbortController();
   const listenerOptions = { signal: listeners.signal };
-  function setLabels(anchors) {
+  function replaceNodeLabels(anchors) {
     labelRoot.replaceChildren();
     labelItems = anchors.map(({ node, text }) => {
       const label = document.createElement("span");
@@ -409,10 +409,10 @@ export function mount(host, { onPick } = {}) {
   scene.add(key, rim);
   const model =
     kind === "core"
-      ? heroModel(world)
+      ? createEngineeringCore(world)
       : kind === "nexus"
-        ? flowModel(world, setLabels)
-        : orbitModel(world, kind, setLabels);
+        ? createRequestFlow(world, replaceNodeLabels)
+        : createConstellation(world, kind, replaceNodeLabels);
 
   canvas.className = "scene-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -435,7 +435,7 @@ export function mount(host, { onPick } = {}) {
     { once: true },
   );
 
-  function resize() {
+  function resizeRenderer() {
     const rect = host.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
@@ -449,14 +449,14 @@ export function mount(host, { onPick } = {}) {
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
-    wake();
+    requestSceneFrames();
   }
-  function wake(duration = 180) {
+  function requestSceneFrames(duration = 180) {
     until = Math.max(until, performance.now() + duration);
     if (!frame && visible && !ended && !document.hidden)
-      frame = requestAnimationFrame(draw);
+      frame = requestAnimationFrame(renderSceneFrame);
   }
-  function draw(now) {
+  function renderSceneFrame(now) {
     frame = 0;
     if (!visible || ended || document.hidden) return;
     if (lastTick && now - lastTick > 24 && now - lastTick < 100) slowFrames++;
@@ -483,29 +483,29 @@ export function mount(host, { onPick } = {}) {
       label.style.left = (projection.x + 1) * 50 + "%";
       label.style.top = (1 - projection.y) * 50 + "%";
     }
-    if (now < until) frame = requestAnimationFrame(draw);
+    if (now < until) frame = requestAnimationFrame(renderSceneFrame);
     else lastTick = 0;
   }
 
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) wake(kind === "core" ? 1150 : 350);
+    if (visible) requestSceneFrames(kind === "core" ? 1150 : 350);
     else {
       cancelAnimationFrame(frame);
       frame = 0;
       lastTick = 0;
     }
   });
-  const resizeObserver = new ResizeObserver(resize);
+  const resizeObserver = new ResizeObserver(resizeRenderer);
   observer.observe(host);
   resizeObserver.observe(host);
   camera.position.copy(cameraTarget);
-  resize();
+  resizeRenderer();
   camera.position.copy(cameraTarget);
   document.addEventListener(
     "visibilitychange",
     () => {
-      if (!document.hidden) wake();
+      if (!document.hidden) requestSceneFrames();
     },
     listenerOptions,
   );
@@ -518,7 +518,7 @@ export function mount(host, { onPick } = {}) {
         (event.clientX - rect.left) / rect.width - 0.5,
         0.5 - (event.clientY - rect.top) / rect.height,
       );
-      wake(430);
+      requestSceneFrames(430);
     },
     listenerOptions,
   );
@@ -526,7 +526,7 @@ export function mount(host, { onPick } = {}) {
     "pointerleave",
     () => {
       cursor.set(0, 0);
-      wake(450);
+      requestSceneFrames(450);
     },
     listenerOptions,
   );
@@ -547,13 +547,13 @@ export function mount(host, { onPick } = {}) {
     );
   return {
     route(steps, index, total, replay) {
-      model.routeState?.(steps, index, total, replay);
-      wake(replay ? 630 : 1250);
+      model.updateRequestFlow?.(steps, index, total, replay);
+      requestSceneFrames(replay ? 630 : 1250);
     },
     select(selection) {
       model.select?.(selection);
       started = performance.now();
-      wake(1350);
+      requestSceneFrames(1350);
     },
     dispose() {
       ended = true;

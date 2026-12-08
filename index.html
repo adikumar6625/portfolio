@@ -1,822 +1,644 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Aditya Kumar — Software Developer | Backend Engineering &amp; Applied AI
-    </title>
-    <meta
-      name="description"
-      content="Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience."
-    />
-    <meta
-      name="theme-color"
-      content="#f7f3e9"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#111713"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta
-      property="og:title"
-      content="Aditya Kumar — Software Developer | Backend Engineering &amp; Applied AI"
-    />
-    <meta
-      property="og:description"
-      content="Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Kumar — Software Developer | Backend Engineering &amp; Applied AI</title>
+<meta name="description" content="Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience.">
+<meta name="theme-color" content="#f7f3e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111713" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Aditya Kumar — Software Developer | Backend Engineering &amp; Applied AI">
+<meta property="og:description" content="Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 
-    <meta
-      name="twitter:title"
-      content="Aditya Kumar — Software Developer | Backend Engineering &amp; Applied AI"
-    />
-    <meta
-      name="twitter:description"
-      content="Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience."
-    />
+<meta name="twitter:title" content="Aditya Kumar — Software Developer | Backend Engineering &amp; Applied AI">
+<meta name="twitter:description" content="Aditya Kumar’s engineering portfolio. Explore backend systems, full-stack projects, applied machine learning, and internship experience.">
 
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <script>
-      try {
-        const theme = localStorage.getItem("portfolio-theme");
-        if (theme === "dark" || theme === "light")
-          document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
-    <link
-      rel="preload"
-      href="fonts/instrument-serif-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="fonts/instrument-serif-latin-400-italic.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="visuals/cinematic.css" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "name": "Aditya Kumar",
-            "jobTitle": "Software Developer",
-            "sameAs": [
-              "https://github.com/adikumar6625",
-              "https://www.linkedin.com/in/adikumar6625/"
-            ]
-          },
-          { "@type": "WebSite", "name": "Aditya Kumar — Portfolio" }
-        ]
-      }
-    </script>
-    <script type="application/json" id="project-commands">
-      [
-        ["Open Nexus", "projects/nexus/index.html"],
-        ["Open Report Card", "projects/report-card/index.html"],
-        ["Open Nearest Reel", "projects/nearest-reel/index.html"]
-      ]
-    </script>
-    <script defer src="app.js"></script>
-    <script
-      defer
-      src="visuals/generated/motion.js"
-      data-scenes="visuals/generated/scenes.js"
-    ></script>
-  </head>
-  <body data-home="index.html">
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap nav-inner">
-        <a class="brand" data-command href="#top" aria-label="Go to home"
-          ><span>AK</span> Aditya Kumar</a
-        >
-        <button
-          id="menu-toggle"
-          class="utility"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-          hidden
-        >
-          Menu
-        </button>
-        <nav id="site-nav" aria-label="Main navigation">
-          <a data-command href="#projects">Work</a
-          ><a data-command href="#experience">Experience</a
-          ><a data-command href="#skills">Skills</a
-          ><a data-command href="#about">About</a
-          ><a data-command href="#contact">Contact</a
-          ><a href="documents/aditya-kumar-resume.pdf" download data-command
-            >Resume</a
-          >
-        </nav>
-        <div class="utilities">
-          <button
-            class="utility"
-            id="search-toggle"
-            type="button"
-            aria-label="Search portfolio"
-            hidden
-          >
-            <span aria-hidden="true">⌕</span></button
-          ><button
-            class="utility"
-            id="theme-toggle"
-            type="button"
-            aria-label="Toggle dark theme"
-            aria-pressed="false"
-            hidden
-          >
-            ◐
-          </button>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try {
+  const theme = localStorage.getItem("portfolio-theme");
+  if (theme === "dark" || theme === "light")
+    document.documentElement.dataset.theme = theme;
+} catch {}</script>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="visuals/cinematic.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Aditya Kumar","jobTitle":"Software Developer","sameAs":["https://github.com/adikumar6625","https://www.linkedin.com/in/adikumar6625/"]},{"@type":"WebSite","name":"Aditya Kumar — Portfolio"}]}</script>
+<script type="application/json" id="project-commands">[["Open Nexus","projects/nexus/index.html"],["Open Report Card","projects/report-card/index.html"],["Open Nearest Reel","projects/nearest-reel/index.html"],["Open Sign Vocab AI","projects/sign-vocab-ai/index.html"],["Open 1Fi Marketplace","projects/1fi-marketplace/index.html"],["Open Hill Climbing Visualizer","projects/hill-climbing/index.html"],["Open Spotify Web Player Clone","projects/web-player-layout/index.html"]]</script>
+<script defer src="app.js"></script>
+<script defer src="visuals/generated/motion.min.js" data-scenes="visuals/generated/scenes.min.js"></script>
+</head>
+<body data-home="index.html">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-inner">
+<a class="brand" data-command href="#top" aria-label="Go to home"><span>AK</span> Aditya Kumar</a>
+<button id="menu-toggle" class="utility" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+<nav id="site-nav" aria-label="Main navigation">
+
+    <a data-command href="#projects">Work</a>
+
+
+    <a data-command href="#experience">Experience</a>
+
+
+    <a data-command href="#skills">Skills</a>
+
+
+    <a data-command href="#about">About</a>
+
+
+    <a data-command href="#contact">Contact</a>
+
+
+    <a href="documents/aditya-kumar-resume.pdf" download data-command>Resume</a>
+
+</nav>
+<div class="utilities">
+  <button class="utility" id="search-toggle" type="button" aria-label="Search portfolio" hidden><span aria-hidden="true">⌕</span></button>
+  <button class="utility" id="theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false" hidden>◐</button>
+</div>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <section id="top" class="hero">
+    <div class="hero-copy">
+      <div class="hero-profile">
+        <img src="portrait-paper.webp" alt="" width="64" height="64">
+        <p class="hero-name">Aditya Kumar</p>
+      </div>
+      <h1><span>Building scalable</span><em>systems in motion.</em></h1>
+      <p class="identity">Software Developer · Backend Engineering · Applied ML</p>
+      <p class="lede">Computer Science undergraduate at BIT Mesra with hands-on experience building microservices, REST APIs, full-stack applications, and machine learning systems.</p>
+      <div class="links">
+        <a class="button" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+        <a class="button secondary" data-command href="documents/aditya-kumar-resume.pdf" download>Download Resume</a>
+      </div>
+      <div class="links social">
+        <a class="" data-command href="https://github.com/adikumar6625">GitHub</a><a class="" data-command href="https://www.linkedin.com/in/adikumar6625/">LinkedIn</a><a class="" data-command href="mailto:adikumar2089@gmail.com">Email</a>
+      </div>
+    </div>
+    <figure class="core-panel">
+      <div class="scene core-scene" data-scene="core" aria-hidden="true">
+        <div class="scene-grid"></div>
+        <div class="fallback-core" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <b></b>
         </div>
       </div>
-    </header>
-    <main id="main" class="wrap" tabindex="-1">
-      <section id="top" class="hero">
-        <div class="hero-copy">
-          <div class="hero-profile">
-            <img src="portrait-paper.webp" alt="" width="64" height="64" />
-            <p class="hero-name">Aditya Kumar</p>
-          </div>
-          <h1><span>Building scalable</span><em>systems in motion.</em></h1>
-          <p class="identity">
-            Software Developer · Backend Engineering · Applied ML
-          </p>
-          <p class="lede">
-            Computer Science undergraduate at BIT Mesra with hands-on experience
-            building microservices, REST APIs, full-stack applications, and
-            machine learning systems.
-          </p>
-          <div class="links">
-            <a class="button" href="#projects"
-              >Explore my work <span aria-hidden="true">↘</span></a
-            ><a
-              class="button secondary"
-              data-command
-              href="documents/aditya-kumar-resume.pdf"
-              download
-              >Download Resume</a
-            >
-          </div>
-          <div class="links social">
-            <a class="" data-command href="https://github.com/adikumar6625"
-              >GitHub</a
-            ><a
-              class=""
-              data-command
-              href="https://www.linkedin.com/in/adikumar6625/"
-              >LinkedIn</a
-            ><a class="" data-command href="mailto:adikumar2089@gmail.com"
-              >Email</a
-            >
-          </div>
+      <figcaption><span>Engineering core</span><button class="utility" id="scene-toggle" type="button" aria-label="Interactive 3D" aria-pressed="false" hidden>3D off</button><span id="scene-status" class="sr-only" role="status"></span></figcaption>
+    </figure>
+  </section>
+<section class="section" id="highlights" aria-labelledby="highlights-title">
+      <header class="section-title">
+        <p class="label">Engineering highlights</p>
+        <h2 id="highlights-title">The work in numbers</h2>
+      </header>
+      <dl class="metrics" aria-label="Engineering highlights">
+
+        <div>
+          <dt>Academic CGPA</dt>
+          <dd>9.45/10</dd>
         </div>
-        <figure class="core-panel">
-          <div class="scene core-scene" data-scene="core" aria-hidden="true">
-            <div class="scene-grid"></div>
-            <div class="fallback-core" aria-hidden="true">
-              <i></i><i></i><i></i><b></b>
-            </div>
-          </div>
-          <figcaption>
-            <span>Engineering core</span
-            ><button
-              class="utility"
-              id="scene-toggle"
-              type="button"
-              aria-label="Interactive 3D"
-              aria-pressed="false"
-              hidden
-            >
-              3D off</button
-            ><span id="scene-status" class="sr-only" role="status"></span>
-          </figcaption>
-        </figure>
-      </section>
-      <section
-        class="section"
-        id="highlights"
-        aria-labelledby="highlights-title"
-      >
-        <header class="section-title">
-          <p class="label">Engineering highlights</p>
-          <h2 id="highlights-title">The work in numbers</h2>
-        </header>
-        <dl class="metrics" aria-label="Engineering highlights">
-          <div>
-            <dt>Academic CGPA</dt>
-            <dd>9.45/10</dd>
-          </div>
-          <div>
-            <dt>Internship REST endpoints</dt>
-            <dd>50</dd>
-          </div>
-          <div>
-            <dt>Nexus services</dt>
-            <dd>5</dd>
-          </div>
-          <div>
-            <dt>Nexus application endpoints</dt>
-            <dd>29</dd>
-          </div>
-          <div>
-            <dt>Selected projects</dt>
-            <dd>3</dd>
-          </div>
-          <div>
-            <dt>Expected graduation</dt>
-            <dd>2028</dd>
-          </div>
-        </dl>
-      </section>
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <header class="section-title">
-          <p class="label">Backend, full stack &amp; applied ML</p>
-          <h2 id="projects-title">Selected projects</h2>
-        </header>
+
+        <div>
+          <dt>Internship REST endpoints</dt>
+          <dd>50</dd>
+        </div>
+
+        <div>
+          <dt>Nexus services</dt>
+          <dd>5</dd>
+        </div>
+
+        <div>
+          <dt>Nexus application endpoints</dt>
+          <dd>29</dd>
+        </div>
+
+        <div>
+          <dt>Selected projects</dt>
+          <dd>7</dd>
+        </div>
+
+        <div>
+          <dt>Expected graduation</dt>
+          <dd>2028</dd>
+        </div>
+    </dl>
+    </section>
+<section class="section" id="projects" aria-labelledby="projects-title">
+      <header class="section-title">
+        <p class="label">Backend, full stack &amp; applied ML</p>
+        <h2 id="projects-title">Selected projects</h2>
+      </header>
+
+      <div class="project-group">
+        <h3 class="project-group-title">Major projects</h3>
         <div class="bento">
           <article class="project-card flagship" id="project-nexus">
-            <div class="project-copy">
-              <header>
-                <p class="label">
-                  Flagship project · Backend engineering · Full stack · AI
-                  integration
-                </p>
-                <h3>Nexus</h3>
-                <p class="subtitle">Smart Support Platform</p>
-              </header>
-              <p>
-                An AI-powered customer support and commerce platform built
-                around an Express gateway and four domain services.
-              </p>
-              <dl class="metrics" aria-label="Project figures">
-                <div>
-                  <dt>services including gateway</dt>
-                  <dd>5</dd>
-                </div>
-                <div>
-                  <dt>documented application endpoints</dt>
-                  <dd>29</dd>
-                </div>
-              </dl>
-              <div class="links">
-                <a class="button" href="projects/nexus/index.html"
-                  >Case study <span aria-hidden="true">↗</span></a
-                ><a
-                  href="https://github.com/adikumar6625/Nexus---Smart-Support-Platform"
-                  >GitHub</a
-                ><a href="https://microservices-ai-project.vercel.app/"
-                  >Frontend preview</a
-                >
-              </div>
-            </div>
-            <figure class="project-image nexus">
-              <div class="project-shot">
-                <img
-                  src="images/nexus-storefront.webp"
-                  alt="Public Nexus storefront"
-                  width="1180"
-                  height="720"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption>Public Nexus storefront</figcaption>
-            </figure>
-            <div class="project-notes">
-              <ul class="highlights">
-                <li>Centralized request routing across five services</li>
-                <li>Catalog pricing, stock reservation and order history</li>
-                <li>Gemini support with verified order lookups</li>
-              </ul>
-              <ul class="badges">
-                <li>React</li>
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>PostgreSQL</li>
-                <li>MongoDB</li>
-                <li>Docker Compose</li>
-                <li>Gemini API</li>
-                <li>JWT</li>
-              </ul>
-              <a class="architecture-link" href="#nexus-flow"
-                >Explore the architecture ↓</a
-              >
-            </div>
-          </article>
-          <article class="project-card" id="project-report-card">
-            <div class="project-copy">
-              <header>
-                <p class="label">Applied machine learning · Full stack</p>
-                <h3>Report Card</h3>
-                <p class="subtitle">Student Performance Predictor</p>
-              </header>
-              <p>
-                A React and FastAPI app that predicts student scores and
-                explains how inputs contribute to the prediction.
-              </p>
-              <dl class="metrics" aria-label="Project figures">
-                <div>
-                  <dt>R²</dt>
-                  <dd>0.7321</dd>
-                </div>
-                <div>
-                  <dt>MAE</dt>
-                  <dd>4.48</dd>
-                </div>
-                <div>
-                  <dt>RMSE</dt>
-                  <dd>5.71</dd>
-                </div>
-              </dl>
-              <div class="links">
-                <a class="button" href="projects/report-card/index.html"
-                  >Case study <span aria-hidden="true">↗</span></a
-                ><a
-                  href="https://github.com/adikumar6625/student-performance-predictor"
-                  >GitHub</a
-                ><a
-                  href="https://student-performance-predictor-ruddy.vercel.app/"
-                  >Hosted frontend</a
-                >
-              </div>
-              <ul class="highlights">
-                <li>Linear regression with an 80/20 train-test split</li>
-                <li>1,000 cleaned synthetic records and seven features</li>
-                <li>PostgreSQL prediction history</li>
-              </ul>
-              <ul class="badges">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>Scikit-learn</li>
-                <li>FastAPI</li>
-                <li>React</li>
-                <li>PostgreSQL</li>
-                <li>Docker</li>
-              </ul>
-            </div>
-            <figure class="project-image report-card">
-              <div class="project-shot">
-                <img
-                  src="images/report-card.webp"
-                  alt="Report Card guest dashboard showing a prediction for sample inputs"
-                  width="1440"
-                  height="1050"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption>
-                Report Card guest dashboard showing a prediction for sample
-                inputs
-              </figcaption>
-            </figure>
-          </article>
-          <article class="project-card" id="project-nearest-reel">
-            <div class="project-copy">
-              <header>
-                <p class="label">Applied machine learning · Recommendations</p>
-                <h3>Nearest Reel</h3>
-                <p class="subtitle">Movie Recommendation Engine</p>
-              </header>
-              <p>
-                A content-based movie recommender with fuzzy search, multi-movie
-                taste profiles, and a Three.js interface.
-              </p>
-              <div class="links">
-                <a class="button" href="projects/nearest-reel/index.html"
-                  >Case study <span aria-hidden="true">↗</span></a
-                ><a href="https://github.com/adikumar6625/Movie-Recommender"
-                  >GitHub</a
-                ><a href="https://adikumar6625.github.io/Movie-Recommender/"
-                  >Live demo</a
-                >
-              </div>
-              <ul class="highlights">
-                <li>Weighted genre, cast, director, and plot features</li>
-                <li>TF-IDF vectors ranked with cosine similarity</li>
-                <li>Flask API and interactive Three.js frontend</li>
-              </ul>
-              <ul class="badges">
-                <li>Python</li>
-                <li>Flask</li>
-                <li>Scikit-learn</li>
-                <li>JavaScript</li>
-                <li>Three.js</li>
-              </ul>
-            </div>
-            <figure class="project-image nearest-reel">
-              <div class="project-shot">
-                <img
-                  src="images/nearest-reel.webp"
-                  alt="Nearest Reel movie recommendation interface"
-                  width="1280"
-                  height="1400"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption>
-                Nearest Reel movie recommendation interface
-              </figcaption>
-            </figure>
-          </article>
+      <div class="project-copy">
+        <header>
+          <p class="label">Flagship project · Backend engineering · Full stack · AI integration</p>
+          <h4>Nexus</h4>
+          <p class="subtitle">Smart Support Platform</p>
+        </header>
+        <p>An AI-powered customer support and commerce platform built around an Express gateway and four domain services.</p>
+        <dl class="metrics" aria-label="Project figures">
+
+        <div>
+          <dt>services including gateway</dt>
+          <dd>5</dd>
         </div>
-      </section>
-      <section
-        class="section"
-        id="nexus-flow"
-        aria-labelledby="nexus-flow-title"
-      >
-        <header class="section-title">
-          <p class="label">Architecture explorer</p>
-          <h2 id="nexus-flow-title">Inside Nexus</h2>
-        </header>
-        <div class="architecture">
-          <div class="architecture-head">
-            <p>Request-flow simulation</p>
-            <div id="flow-controls" class="links"></div>
-          </div>
-          <div
-            class="scene exhibit-scene nexus-scene"
-            data-scene="nexus"
-            aria-hidden="true"
-          >
-            <div class="scene-grid"></div>
-            <div class="network-fallback">
-              <span>Storefront</span><span>Gateway</span><span>Services</span
-              ><span>Data</span>
-            </div>
-          </div>
-          <ol id="flow-path" class="flow-path">
-            <li>React storefront</li>
-            <li>API gateway</li>
-            <li>Order service</li>
-            <li>Product service</li>
-            <li>PostgreSQL</li>
-          </ol>
-          <div class="flow-detail">
-            <p id="flow-summary" role="status">
-              The order service checks prices and reserves tracked stock through
-              the product service before saving the order.
-            </p>
-            <div id="flow-node" aria-live="polite" hidden></div>
-          </div>
-          <div id="flow-actions" class="links"></div>
-          <p class="architecture-index">
-            Services: Auth · Product · Order · Support chat. Data and providers:
-            PostgreSQL · MongoDB · Gemini API.
-          </p>
-          <noscript
-            ><p>
-              Support queries use the Order service for verified order status or
-              Gemini for general questions.
-            </p></noscript
-          >
+
+        <div>
+          <dt>documented application endpoints</dt>
+          <dd>29</dd>
         </div>
-      </section>
-      <section
-        class="section"
-        id="experience"
-        aria-labelledby="experience-title"
-      >
-        <header class="section-title">
-          <p class="label">Internship</p>
-          <h2 id="experience-title">Professional experience</h2>
-        </header>
-        <article class="experience">
-          <header class="experience-heading">
-            <p class="label">
-              <time datetime="2026-08">August</time>–<time datetime="2026-10"
-                >October 2026</time
-              >
-            </p>
-            <h3>Software Development Intern</h3>
-            <p class="subtitle">EasyToFind Edu Pvt. Ltd.</p>
-          </header>
-          <div class="experience-details">
-            <ul class="highlights">
-              <li>
-                Developed a hostel discovery, booking, and management platform.
-              </li>
-              <li>
-                Implemented nearby hostel search and worked on bookings and
-                reviews.
-              </li>
-              <li>
-                Contributed owner and admin features, including listing
-                approvals.
-              </li>
-            </ul>
-            <ul class="badges">
-              <li>Node.js</li>
-              <li>MongoDB</li>
-              <li>REST APIs</li>
-            </ul>
-          </div>
-          <dl class="metrics" aria-label="Project figures">
-            <div>
-              <dt>Internship REST endpoints</dt>
-              <dd>50</dd>
-            </div>
-          </dl>
-        </article>
-      </section>
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <header class="section-title">
-          <p class="label">Languages, frameworks &amp; tools</p>
-          <h2 id="skills-title">Technical skills</h2>
-        </header>
-        <div class="skills-exhibit">
-          <div
-            class="scene exhibit-scene"
-            data-scene="skills"
-            aria-hidden="true"
-          >
-            <div class="scene-grid"></div>
-            <div class="network-fallback">
-              <span>Languages</span><span>Architecture</span
-              ><span>Machine learning</span><span>Deployment</span>
-            </div>
-          </div>
-          <div
-            class="exhibit-controls links"
-            data-exhibit-controls="skills"
-            hidden
-          >
-            <button
-              class="utility"
-              type="button"
-              data-choice="nexus"
-              data-description="Nexus connects frontend, backend, databases, AI, deployment, and service architecture."
-              aria-pressed="true"
-            >
-              Nexus</button
-            ><button
-              class="utility"
-              type="button"
-              data-choice="report"
-              data-description="Report Card connects Python, data science, regression, backend APIs, and databases."
-              aria-pressed="false"
-            >
-              Report Card</button
-            ><button
-              class="utility"
-              type="button"
-              data-choice="reel"
-              data-description="Nearest Reel connects Python and JavaScript, frontend, backend APIs, and recommendation techniques."
-              aria-pressed="false"
-            >
-              Nearest Reel
-            </button>
-          </div>
-          <p class="exhibit-summary" data-exhibit-summary role="status">
-            Nexus connects frontend, backend, databases, AI, deployment, and
-            service architecture.
-          </p>
-          <div class="skill-grid" data-skill-grid>
-            <article data-skill-index="0">
-              <h3>Languages</h3>
-              <p>C++ · C · Python · JavaScript</p>
-              <a href="projects/report-card/index.html"
-                >Report Card <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="1">
-              <h3>Frontend</h3>
-              <p>HTML · CSS · React · Three.js</p>
-              <a href="projects/nearest-reel/index.html"
-                >Nearest Reel <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="2">
-              <h3>Backend</h3>
-              <p>Node.js · Express · FastAPI · Flask</p>
-              <a href="projects/nexus/index.html"
-                >Nexus <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="3">
-              <h3>Databases</h3>
-              <p>PostgreSQL · MongoDB</p>
-              <a href="projects/nexus/index.html"
-                >Nexus <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="4">
-              <h3>Data science</h3>
-              <p>NumPy · Pandas · Matplotlib · Jupyter Notebook</p>
-              <a href="projects/report-card/index.html"
-                >Report Card <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="5">
-              <h3>Machine learning</h3>
-              <p>
-                Scikit-learn · Linear regression · TF-IDF · Cosine similarity
-              </p>
-              <a href="projects/report-card/index.html"
-                >Report Card <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="6">
-              <h3>AI & authentication</h3>
-              <p>Google Gemini API · JWT authentication</p>
-              <a href="projects/nexus/index.html"
-                >Nexus <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="7">
-              <h3>Tools & DevOps</h3>
-              <p>Git · GitHub · Docker · Docker Compose · VS Code</p>
-              <a href="projects/nexus/index.html"
-                >Nexus <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="8">
-              <h3>Cloud deployment</h3>
-              <p>Render · Vercel</p>
-              <a href="projects/nexus/index.html"
-                >Nexus <span aria-hidden="true">↗</span></a
-              >
-            </article>
-            <article data-skill-index="9">
-              <h3>Architecture</h3>
-              <p>REST APIs · Microservices · API gateway</p>
-              <a href="projects/nexus/index.html"
-                >Nexus <span aria-hidden="true">↗</span></a
-              >
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="education" aria-labelledby="education-title">
-        <header class="section-title">
-          <p class="label">Education & achievements</p>
-          <h2 id="education-title">At BIT Mesra</h2>
-        </header>
-        <div class="education">
-          <article>
-            <p class="label">2024–2028 · Expected</p>
-            <h3>Birla Institute of Technology, Mesra</h3>
-            <p>B.Tech. in Computer Science and Engineering</p>
-            <p>
-              <strong
-                ><span class="sr-only">9.45</span
-                ><span data-count="9.45" aria-hidden="true">9.45</span
-                >/10</strong
-              >
-              CGPA
-            </p>
-            <p>
-              Coursework: Data Structures &amp; Algorithms, Object-Oriented
-              Programming, Data Analysis, and Computer Networks.
-            </p>
-            <h3>Delhi Public School, Lagma</h3>
-            <p>Class XII, CBSE · 2023 · 92.2%</p>
-          </article>
-          <article>
-            <h3>Achievements</h3>
-            <ul class="highlights">
-              <li>
-                <span class="sr-only">500</span
-                ><span data-count="500" aria-hidden="true">500</span>+ data
-                structures and algorithms problems solved
-              </li>
-              <li>
-                Participated in HackOn with Amazon 6.0 and Smart India Hackathon
-                2025.
-              </li>
-              <li>
-                Took part in the college Athletic Meet and CPL in 2025 and 2026.
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
-      <section class="section" id="about" aria-labelledby="about-title">
-        <header class="section-title">
-          <p class="label">About me</p>
-          <h2 id="about-title">How I approach a build</h2>
-        </header>
-        <p class="lede">
-          I’m a computer science undergraduate who enjoys working out how an
-          application should store data, expose it through an API, and explain
-          what it does to the person using it. My projects span commerce
-          services, student score prediction, and movie recommendations.
-        </p>
-      </section>
-      <section class="section" id="activity" aria-labelledby="activity-title">
-        <header class="section-title">
-          <p class="label">Developer activity</p>
-          <h2 id="activity-title">Selected repositories</h2>
-        </header>
-        <ul
-          class="activity-list"
-          id="repository-list"
-          data-github="https://github.com/adikumar6625"
-        >
-          <li>
-            <a
-              href="https://github.com/adikumar6625/Nexus---Smart-Support-Platform"
-              >Nexus</a
-            ><span>Smart Support Platform</span
-            ><span class="repository-date" hidden></span>
-          </li>
-          <li>
-            <a
-              href="https://github.com/adikumar6625/student-performance-predictor"
-              >Report Card</a
-            ><span>Student Performance Predictor</span
-            ><span class="repository-date" hidden></span>
-          </li>
-          <li>
-            <a href="https://github.com/adikumar6625/Movie-Recommender"
-              >Nearest Reel</a
-            ><span>Movie Recommendation Engine</span
-            ><span class="repository-date" hidden></span>
-          </li>
-        </ul>
-        <div class="links">
-          <a href="https://github.com/adikumar6625">View GitHub profile ↗</a
-          ><a href="https://leetcode.com/u/adikumar6625/">LeetCode</a
-          ><button class="utility" id="load-updates" type="button" hidden>
-            Check repository updates
-          </button>
-        </div>
-        <p id="activity-status" role="status"></p>
-      </section>
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <header class="section-title">
-          <p class="label">Contact</p>
-          <h2 id="contact-title">Let’s talk software</h2>
-        </header>
-        <div class="contact-mark" aria-hidden="true">AK</div>
-        <p class="lede">
-          I’m interested in software engineering internships and conversations
-          about backend systems and applied machine learning.
-        </p>
-        <div class="links">
-          <a class="button" data-command href="https://github.com/adikumar6625"
-            >GitHub</a
-          ><a
-            class="button secondary"
-            data-command
-            href="https://www.linkedin.com/in/adikumar6625/"
-            >LinkedIn</a
-          ><a
-            class="button secondary"
-            data-command
-            href="mailto:adikumar2089@gmail.com"
-            >Email</a
-          ><a
-            class="button secondary"
-            data-command
-            href="documents/aditya-kumar-resume.pdf"
-            download
-            >Download Resume</a
-          >
-        </div>
-      </section>
-    </main>
-    <footer class="wrap footer">
-      <span>Aditya Kumar</span><a href="#top">Back to top ↑</a>
-    </footer>
-    <dialog id="command-dialog" aria-labelledby="command-title">
-      <div class="dialog-head">
-        <h2 id="command-title">Search portfolio</h2>
-        <form method="dialog">
-          <button type="submit" class="utility" aria-label="Close search">
-            ×
-          </button>
-        </form>
+    </dl><div class="links">
+      <a class="button" href="projects/nexus/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/Nexus---Smart-Support-Platform">GitHub</a>
+      <a href="https://microservices-ai-project.vercel.app/">Frontend preview</a>
+    </div>
       </div>
-      <label for="command-query" class="sr-only">Find a page or action</label
-      ><input
-        id="command-query"
-        type="search"
-        placeholder="Find a page or action"
-        autocomplete="off"
-      />
-      <p class="label" id="command-help">
-        ↑ ↓ to move · Enter to open · Esc to close
-      </p>
-      <ul id="command-results"></ul>
-      <p id="command-selection" class="sr-only" role="status"></p>
-      <p id="command-empty" role="status" hidden>No matching commands.</p>
-    </dialog>
-  </body>
-</html>
+      <figure class="project-image nexus">
+        <div class="project-shot">
+          <img src="images/nexus-storefront.webp" alt="Public Nexus storefront" width="1180" height="720" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Public Nexus storefront</figcaption>
+      </figure><div class="project-notes">
+    <ul class="highlights">
+      <li>Centralized request routing across five services</li>
+<li>Catalog pricing, stock reservation and order history</li>
+<li>Gemini support with verified order lookups</li>
+    </ul>
+
+  <ul class="badges">
+    <li>React</li>
+    <li>Node.js</li>
+    <li>Express</li>
+    <li>PostgreSQL</li>
+    <li>MongoDB</li>
+    <li>Docker Compose</li>
+    <li>Gemini API</li>
+    <li>JWT</li>
+  </ul>
+    <a class="architecture-link" href="#nexus-flow">Explore the architecture ↓</a>
+  </div>
+    </article>
+<article class="project-card " id="project-report-card">
+      <div class="project-copy">
+        <header>
+          <p class="label">Applied machine learning · Full stack</p>
+          <h4>Report Card</h4>
+          <p class="subtitle">Student Performance Predictor</p>
+        </header>
+        <p>A React and FastAPI app that predicts student scores and explains how inputs contribute to the prediction.</p>
+        <dl class="metrics" aria-label="Project figures">
+
+        <div>
+          <dt>R²</dt>
+          <dd>0.7321</dd>
+        </div>
+
+        <div>
+          <dt>MAE</dt>
+          <dd>4.48</dd>
+        </div>
+
+        <div>
+          <dt>RMSE</dt>
+          <dd>5.71</dd>
+        </div>
+    </dl><div class="links">
+      <a class="button" href="projects/report-card/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/student-performance-predictor">GitHub</a>
+      <a href="https://student-performance-predictor-ruddy.vercel.app/">Hosted frontend</a>
+    </div>
+    <ul class="highlights">
+      <li>Linear regression with an 80/20 train-test split</li>
+<li>1,000 cleaned synthetic records and seven features</li>
+<li>PostgreSQL prediction history</li>
+    </ul>
+
+  <ul class="badges">
+    <li>Python</li>
+    <li>Pandas</li>
+    <li>Scikit-learn</li>
+    <li>FastAPI</li>
+    <li>React</li>
+    <li>PostgreSQL</li>
+    <li>Docker</li>
+  </ul>
+
+
+      </div>
+      <figure class="project-image report-card">
+        <div class="project-shot">
+          <img src="images/report-card.webp" alt="Report Card guest dashboard showing a prediction for sample inputs" width="1440" height="1050" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Report Card guest dashboard showing a prediction for sample inputs</figcaption>
+      </figure>
+    </article>
+<article class="project-card " id="project-nearest-reel">
+      <div class="project-copy">
+        <header>
+          <p class="label">Applied machine learning · Recommendations</p>
+          <h4>Nearest Reel</h4>
+          <p class="subtitle">Movie Recommendation Engine</p>
+        </header>
+        <p>A content-based movie recommender with fuzzy search, multi-movie taste profiles, and a Three.js interface.</p>
+        <div class="links">
+      <a class="button" href="projects/nearest-reel/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/Movie-Recommender">GitHub</a>
+      <a href="https://adikumar6625.github.io/Movie-Recommender/">Live demo</a>
+    </div>
+    <ul class="highlights">
+      <li>Weighted genre, cast, director, and plot features</li>
+<li>TF-IDF vectors ranked with cosine similarity</li>
+<li>Flask API and interactive Three.js frontend</li>
+    </ul>
+
+  <ul class="badges">
+    <li>Python</li>
+    <li>Flask</li>
+    <li>Scikit-learn</li>
+    <li>JavaScript</li>
+    <li>Three.js</li>
+  </ul>
+
+
+      </div>
+      <figure class="project-image nearest-reel">
+        <div class="project-shot">
+          <img src="images/nearest-reel.webp" alt="Nearest Reel movie recommendation interface" width="1280" height="1400" loading="lazy" decoding="async">
+        </div>
+        <figcaption>Nearest Reel movie recommendation interface</figcaption>
+      </figure>
+    </article>
+<article class="project-card " id="project-sign-vocab-ai">
+      <div class="project-copy">
+        <header>
+          <p class="label">Computer vision · Applied machine learning</p>
+          <h4>Sign Vocab AI</h4>
+          <p class="subtitle">Incremental Sign Vocabulary Learning</p>
+        </header>
+        <p>A webcam application that recognizes isolated static hand gestures and can add a new gesture label from examples.</p>
+        <div class="links">
+      <a class="button" href="projects/sign-vocab-ai/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/sign-vocab-ai">GitHub</a>
+      <a href="https://adikumar6625-sign-vocabulary-streamlit--srcstreamlit-app-v7d7jk.streamlit.app/">Streamlit demo</a>
+    </div>
+    <ul class="highlights">
+      <li>MediaPipe extracts 21 hand landmarks</li>
+<li>Normalized landmark vectors are compared with saved class prototypes</li>
+<li>An unknown state handles gestures beyond the distance cutoff</li>
+    </ul>
+
+  <ul class="badges">
+    <li>Python</li>
+    <li>MediaPipe</li>
+    <li>Scikit-learn</li>
+    <li>Streamlit</li>
+  </ul>
+
+
+      </div>
+
+    </article>
+        </div>
+      </div>
+      <div class="project-group">
+        <h3 class="project-group-title">Minor projects</h3>
+        <div class="bento">
+          <article class="project-card " id="project-1fi-marketplace">
+      <div class="project-copy">
+        <header>
+          <p class="label">Frontend engineering · Marketplace</p>
+          <h4>1Fi Marketplace</h4>
+          <p class="subtitle">Responsive shopping and EMI selection</p>
+        </header>
+        <p>A standalone React assignment that demonstrates a shopping flow from product discovery to variant and installment-plan selection.</p>
+        <div class="links">
+      <a class="button" href="projects/1fi-marketplace/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/1fi-marketplace">GitHub</a>
+      <a href="https://1fi-marketplace-fawn.vercel.app/">Live demo</a>
+    </div>
+    <ul class="highlights">
+      <li>Product listings, details, variants, and pricing</li>
+<li>EMI plan selection and a proceed action</li>
+<li>A service layer separates data from the interface</li>
+    </ul>
+
+  <ul class="badges">
+    <li>React</li>
+    <li>Vite</li>
+    <li>JavaScript</li>
+  </ul>
+
+
+      </div>
+
+    </article>
+<article class="project-card " id="project-hill-climbing">
+      <div class="project-copy">
+        <header>
+          <p class="label">Algorithms · Interactive visualization</p>
+          <h4>Hill Climbing Visualizer</h4>
+          <p class="subtitle">Random restarts on a fitness landscape</p>
+        </header>
+        <p>A Canvas visualizer that shows why hill climbing gets stuck at local maxima and how random restarts compare alternative paths.</p>
+        <div class="links">
+      <a class="button" href="projects/hill-climbing/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/hill-climbing-visualizer-random-restart">GitHub</a>
+      <a href="https://hill-climbing-visualizer-random-restart.vercel.app/">Live demo</a>
+    </div>
+    <ul class="highlights">
+      <li>Step-by-step execution with playback and reset controls</li>
+<li>Configurable restart count and playback speed</li>
+<li>Comparison of the paths and fitness values across attempts</li>
+    </ul>
+
+  <ul class="badges">
+    <li>JavaScript</li>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>Canvas</li>
+  </ul>
+
+
+      </div>
+
+    </article>
+<article class="project-card " id="project-web-player-layout">
+      <div class="project-copy">
+        <header>
+          <p class="label">Frontend practice · Responsive layout</p>
+          <h4>Spotify Web Player Clone</h4>
+          <p class="subtitle">Responsive HTML and CSS layout exercise</p>
+        </header>
+        <p>An HTML and CSS practice project exploring a music-player layout with a sidebar, playlists, and persistent player controls.</p>
+        <div class="links">
+      <a class="button" href="projects/web-player-layout/index.html">Case study <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/adikumar6625/Spotify-Web-Player-Clone">GitHub</a>
+
+    </div>
+    <ul class="highlights">
+      <li>Flexbox layout for the sidebar and content</li>
+<li>Reusable playlist cards and responsive media queries</li>
+    </ul>
+
+  <ul class="badges">
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>Flexbox</li>
+  </ul>
+
+
+      </div>
+
+    </article>
+        </div>
+      </div>
+    </section>
+<section class="section" id="nexus-flow" aria-labelledby="nexus-flow-title">
+      <header class="section-title">
+        <p class="label">Architecture explorer</p>
+        <h2 id="nexus-flow-title">Inside Nexus</h2>
+      </header>
+      <div class="architecture">
+    <div class="architecture-head">
+      <p>Request-flow simulation</p>
+      <div id="flow-controls" class="links"></div>
+    </div>
+    <div class="scene exhibit-scene nexus-scene" data-scene="nexus" aria-hidden="true">
+      <div class="scene-grid"></div>
+      <div class="network-fallback">
+        <span>Storefront</span>
+        <span>Gateway</span>
+        <span>Services</span>
+        <span>Data</span>
+      </div>
+    </div>
+    <ol id="flow-path" class="flow-path">
+      <li>React storefront</li>
+      <li>API gateway</li>
+      <li>Order service</li>
+      <li>Product service</li>
+      <li>PostgreSQL</li>
+    </ol>
+    <div class="flow-detail">
+      <p id="flow-summary" role="status">The order service checks prices and reserves tracked stock through the product service before saving the order.</p>
+      <div id="flow-node" aria-live="polite" hidden></div>
+    </div>
+    <div id="flow-actions" class="links"></div>
+    <p class="architecture-index">Services: Auth · Product · Order · Support chat. Data and providers: PostgreSQL · MongoDB · Gemini API.</p>
+    <noscript>
+      <p>Support queries use the Order service for verified order status or Gemini for general questions.</p>
+    </noscript>
+  </div>
+    </section>
+<section class="section" id="experience" aria-labelledby="experience-title">
+      <header class="section-title">
+        <p class="label">Internship</p>
+        <h2 id="experience-title">Professional experience</h2>
+      </header>
+      <article class="experience">
+    <header class="experience-heading">
+      <p class="label"><time datetime="2026-08">August</time>–<time datetime="2026-10">October 2026</time></p>
+      <h3>Software Development Intern</h3>
+      <p class="subtitle">EasyToFind Edu Pvt. Ltd.</p>
+    </header>
+    <div class="experience-details">
+      <ul class="highlights">
+        <li>Developed a hostel discovery, booking, and management platform.</li>
+        <li>Implemented nearby hostel search and worked on bookings and reviews.</li>
+        <li>Contributed owner and admin features, including listing approvals.</li>
+      </ul>
+
+  <ul class="badges">
+    <li>Node.js</li>
+    <li>MongoDB</li>
+    <li>REST APIs</li>
+  </ul>
+    </div>
+    <dl class="metrics" aria-label="Project figures">
+
+        <div>
+          <dt>Internship REST endpoints</dt>
+          <dd>50</dd>
+        </div>
+    </dl>
+  </article>
+    </section>
+<section class="section" id="skills" aria-labelledby="skills-title">
+      <header class="section-title">
+        <p class="label">Languages, frameworks &amp; tools</p>
+        <h2 id="skills-title">Technical skills</h2>
+      </header>
+      <div class="skills-exhibit">
+        <div class="scene exhibit-scene" data-scene="skills" aria-hidden="true">
+          <div class="scene-grid"></div>
+          <div class="network-fallback">
+            <span>Languages</span>
+            <span>Architecture</span>
+            <span>Machine learning</span>
+            <span>Deployment</span>
+          </div>
+        </div>
+        <div class="exhibit-controls links" data-exhibit-controls="skills" hidden>
+          <button class="utility" type="button" data-choice="nexus" data-description="Nexus connects frontend, backend, databases, AI, deployment, and service architecture." aria-pressed="true">Nexus</button>
+          <button class="utility" type="button" data-choice="report" data-description="Report Card connects Python, data science, regression, backend APIs, and databases." aria-pressed="false">Report Card</button>
+          <button class="utility" type="button" data-choice="reel" data-description="Nearest Reel connects Python and JavaScript, frontend, backend APIs, and recommendation techniques." aria-pressed="false">Nearest Reel</button>
+        </div>
+        <p class="exhibit-summary" data-exhibit-summary role="status">Nexus connects frontend, backend, databases, AI, deployment, and service architecture.</p>
+        <div class="skill-grid" data-skill-grid>
+
+              <article data-skill-index="0">
+                <h3>Languages</h3>
+                <p>C++ · C · Python · JavaScript</p>
+                <a href="projects/report-card/index.html">Report Card <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="1">
+                <h3>Frontend</h3>
+                <p>HTML · CSS · React · Three.js</p>
+                <a href="projects/nearest-reel/index.html">Nearest Reel <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="2">
+                <h3>Backend</h3>
+                <p>Node.js · Express · FastAPI · Flask</p>
+                <a href="projects/nexus/index.html">Nexus <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="3">
+                <h3>Databases</h3>
+                <p>PostgreSQL · MongoDB</p>
+                <a href="projects/nexus/index.html">Nexus <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="4">
+                <h3>Data science</h3>
+                <p>NumPy · Pandas · Matplotlib · Jupyter Notebook</p>
+                <a href="projects/report-card/index.html">Report Card <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="5">
+                <h3>Machine learning</h3>
+                <p>Scikit-learn · Linear regression · TF-IDF · Cosine similarity</p>
+                <a href="projects/report-card/index.html">Report Card <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="6">
+                <h3>AI & authentication</h3>
+                <p>Google Gemini API · JWT authentication</p>
+                <a href="projects/nexus/index.html">Nexus <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="7">
+                <h3>Tools & DevOps</h3>
+                <p>Git · GitHub · Docker · Docker Compose · VS Code</p>
+                <a href="projects/nexus/index.html">Nexus <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="8">
+                <h3>Cloud deployment</h3>
+                <p>Render · Vercel</p>
+                <a href="projects/nexus/index.html">Nexus <span aria-hidden="true">↗</span></a>
+              </article>
+
+              <article data-skill-index="9">
+                <h3>Architecture</h3>
+                <p>REST APIs · Microservices · API gateway</p>
+                <a href="projects/nexus/index.html">Nexus <span aria-hidden="true">↗</span></a>
+              </article>
+        </div>
+      </div>
+    </section>
+<section class="section" id="education" aria-labelledby="education-title">
+      <header class="section-title">
+        <p class="label">Education & achievements</p>
+        <h2 id="education-title">At BIT Mesra</h2>
+      </header>
+      <div class="education">
+    <article>
+      <p class="label">2024–2028 · Expected</p>
+      <h3>Birla Institute of Technology, Mesra</h3>
+      <p>B.Tech. in Computer Science and Engineering</p>
+      <p><strong><span class="sr-only">9.45</span><span data-count="9.45" aria-hidden="true">9.45</span>/10</strong> CGPA</p>
+      <p>Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Data Analysis, and Computer Networks.</p>
+      <h3>Delhi Public School, Lagma</h3>
+      <p>Class XII, CBSE · 2023 · 92.2%</p>
+    </article>
+    <article>
+      <h3>Achievements</h3>
+      <ul class="highlights">
+        <li><span class="sr-only">500</span><span data-count="500" aria-hidden="true">500</span>+ data structures and algorithms problems solved</li>
+        <li>Participated in HackOn with Amazon 6.0 and Smart India Hackathon 2025.</li>
+        <li>Took part in the college Athletic Meet and CPL in 2025 and 2026.</li>
+      </ul>
+    </article>
+  </div>
+    </section>
+<section class="section" id="about" aria-labelledby="about-title">
+      <header class="section-title">
+        <p class="label">About me</p>
+        <h2 id="about-title">How I approach a build</h2>
+      </header>
+      <p class="lede">I’m a computer science undergraduate who enjoys working out how an application should store data, expose it through an API, and explain what it does to the person using it. My projects span commerce services, student score prediction, and movie recommendations.</p>
+    </section>
+<section class="section" id="activity" aria-labelledby="activity-title">
+      <header class="section-title">
+        <p class="label">Developer activity</p>
+        <h2 id="activity-title">Selected repositories</h2>
+      </header>
+      <ul class="activity-list" id="repository-list" data-github="https://github.com/adikumar6625">
+    <li><a href="https://github.com/adikumar6625/Nexus---Smart-Support-Platform">Nexus</a><span>Smart Support Platform</span><span class="repository-date" hidden></span></li>
+<li><a href="https://github.com/adikumar6625/student-performance-predictor">Report Card</a><span>Student Performance Predictor</span><span class="repository-date" hidden></span></li>
+<li><a href="https://github.com/adikumar6625/Movie-Recommender">Nearest Reel</a><span>Movie Recommendation Engine</span><span class="repository-date" hidden></span></li>
+<li><a href="https://github.com/adikumar6625/sign-vocab-ai">Sign Vocab AI</a><span>Incremental Sign Vocabulary Learning</span><span class="repository-date" hidden></span></li>
+<li><a href="https://github.com/adikumar6625/1fi-marketplace">1Fi Marketplace</a><span>Responsive shopping and EMI selection</span><span class="repository-date" hidden></span></li>
+<li><a href="https://github.com/adikumar6625/hill-climbing-visualizer-random-restart">Hill Climbing Visualizer</a><span>Random restarts on a fitness landscape</span><span class="repository-date" hidden></span></li>
+<li><a href="https://github.com/adikumar6625/Spotify-Web-Player-Clone">Spotify Web Player Clone</a><span>Responsive HTML and CSS layout exercise</span><span class="repository-date" hidden></span></li>
+  </ul>
+  <div class="links">
+    <a href="https://github.com/adikumar6625">View GitHub profile ↗</a>
+    <a href="https://leetcode.com/u/adikumar6625/">LeetCode</a>
+    <button class="utility" id="load-updates" type="button" hidden>Check repository updates</button>
+  </div>
+  <p id="activity-status" role="status"></p>
+    </section>
+<section class="section" id="contact" aria-labelledby="contact-title">
+      <header class="section-title">
+        <p class="label">Contact</p>
+        <h2 id="contact-title">Let’s talk software</h2>
+      </header>
+
+      <p class="lede">I’m interested in software engineering internships and conversations about backend systems and applied machine learning.</p>
+      <div class="links">
+        <a class="button" data-command href="https://github.com/adikumar6625">GitHub</a><a class="button secondary" data-command href="https://www.linkedin.com/in/adikumar6625/">LinkedIn</a><a class="button secondary" data-command href="mailto:adikumar2089@gmail.com">Email</a><a class="button secondary" data-command href="documents/aditya-kumar-resume.pdf" download>Download Resume</a>
+      </div>
+    </section>
+
+</main>
+<footer class="wrap footer">
+  <a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="command-dialog" aria-labelledby="command-title">
+  <div class="dialog-head">
+    <h2 id="command-title">Search portfolio</h2>
+    <form method="dialog">
+      <button type="submit" class="utility" aria-label="Close search">×</button>
+    </form>
+  </div>
+  <label for="command-query" class="sr-only">Find a page or action</label>
+  <input id="command-query" type="search" placeholder="Find a page or action" autocomplete="off">
+  <p class="label" id="command-help">↑ ↓ to move · Enter to open · Esc to close</p>
+  <ul id="command-results"></ul>
+  <p id="command-selection" class="sr-only" role="status"></p>
+  <p id="command-empty" role="status" hidden>No matching commands.</p>
+</dialog>
+</body></html>

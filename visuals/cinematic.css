@@ -39,8 +39,11 @@
   margin-bottom: clamp(0.85rem, 2vw, 1.45rem);
 }
 .hero-profile img {
-  width: 2.75rem;
-  height: 2.75rem;
+  flex: none;
+  width: clamp(9rem, 14vw, 12rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 50%;
   border: 1px solid var(--line);
 }
@@ -364,29 +367,6 @@
 .education [data-count] {
   font-variant-numeric: tabular-nums;
 }
-#contact {
-  position: relative;
-}
-.contact-mark {
-  float: right;
-  display: grid;
-  place-items: center;
-  margin: 0 0 1rem 1rem;
-  width: clamp(4.25rem, 10vw, 7.2rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--accent);
-  border-radius: var(--panel-radius);
-  color: var(--accent);
-  font: 400 clamp(2rem, 5vw, 3.9rem) / 1 var(--display);
-  transition:
-    background-color var(--speed),
-    color var(--speed);
-}
-.contact-mark:hover {
-  background: var(--accent);
-  color: var(--paper);
-}
-
 @media (max-width: 1020px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
@@ -421,10 +401,6 @@
     content: attr(data-short);
     font-size: 0.58rem;
   }
-  .hero-profile img {
-    width: 2.35rem;
-    height: 2.35rem;
-  }
   .hero h1 {
     font-size: clamp(2.75rem, 10.65vw, 3.3rem);
   }
@@ -456,4 +432,19 @@
   .experience::before {
     transform: none;
   }
+}
+
+.project-group + .project-group {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.project-group-title {
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.project-copy h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: .99;
 }

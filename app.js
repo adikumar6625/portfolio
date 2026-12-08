@@ -105,7 +105,7 @@ function setupTheme() {
     root.dataset.theme = isDark() ? "light" : "dark";
     try {
       localStorage.setItem("portfolio-theme", root.dataset.theme);
-    } catch {}
+    } catch { }
     sync();
   }
   button.hidden = false;
@@ -481,8 +481,8 @@ function setupActivity() {
     try {
       const response = await fetch(
         "https://api.github.com/users/" +
-          encodeURIComponent(account) +
-          "/repos?per_page=100&sort=pushed",
+        encodeURIComponent(account) +
+        "/repos?per_page=100&sort=pushed",
         {
           signal: AbortSignal.timeout(8000),
         },

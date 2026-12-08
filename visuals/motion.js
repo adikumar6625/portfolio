@@ -3,13 +3,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { skillTracks } from "./data.js";
 
-const scenesURL = document.currentScript.dataset.scenes;
+const sceneBundleUrl = document.currentScript.dataset.scenes;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pointer = matchMedia("(hover: hover) and (pointer: fine)");
 const get = (selector) => document.querySelector(selector);
 gsap.registerPlugin(ScrollTrigger);
 
-function enhanceGraphics() {
+function setupInteractiveScenes() {
   const hosts = [...document.querySelectorAll("[data-scene]")];
   if (!hosts.length) return;
   const toggle = get("#scene-toggle");
@@ -24,32 +24,32 @@ function enhanceGraphics() {
     const saved = localStorage.getItem("portfolio-3d");
     if (saved !== null) requested = saved === "on";
   } catch {}
-  const eligible = () => !reduced.matches && !navigator.connection?.saveData;
-  let allowed = requested && eligible();
-  let promise;
-  const capable = typeof WebGL2RenderingContext !== "undefined";
-  const attempted = new WeakSet();
-  function load() {
-    if (!promise)
-      promise = new Promise((resolve, reject) => {
+  const canEnableScenes = () => !reduced.matches && !navigator.connection?.saveData;
+  let allowed = requested && canEnableScenes();
+  let sceneBundlePromise;
+  const browserSupportsWebGL = typeof WebGL2RenderingContext !== "undefined";
+  const attemptedHosts = new WeakSet();
+  function loadSceneBundle() {
+    if (!sceneBundlePromise)
+      sceneBundlePromise = new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = scenesURL;
+        script.src = sceneBundleUrl;
         script.onload = () => resolve(window.PortfolioScenes);
         script.onerror = reject;
         document.head.append(script);
       }).catch((error) => {
-        promise = null;
+        sceneBundlePromise = null;
         throw error;
       });
-    return promise;
+    return sceneBundlePromise;
   }
-  function updateToggle() {
-    if (!toggle || !capable) return;
-    toggle.hidden = !eligible();
+  function updateSceneToggle() {
+    if (!toggle || !browserSupportsWebGL) return;
+    toggle.hidden = !canEnableScenes();
     toggle.setAttribute("aria-pressed", String(allowed));
     toggle.textContent = allowed ? "3D on" : "Enable 3D";
   }
-  function updateFlow() {
+  function syncNexusRequestFlow() {
     const path = get("#flow-path");
     const host = hosts.find((item) => item.dataset.scene === "nexus");
     const scene = instances.get(host);
@@ -67,7 +67,7 @@ function enhanceGraphics() {
       path.dataset.replaying === "true",
     );
   }
-  function setChoice(kind, value) {
+  function selectExhibitTrack(kind, value) {
     choices.set(kind, value);
     instances
       .get(hosts.find((host) => host.dataset.scene === kind))
@@ -95,14 +95,14 @@ function enhanceGraphics() {
       choicesInBox.forEach((choice) =>
         choice.setAttribute("aria-pressed", String(choice === button)),
       );
-      setChoice(kind, selection);
+      selectExhibitTrack(kind, selection);
       const summary = box.parentElement.querySelector("[data-exhibit-summary]");
       if (summary) summary.textContent = button.dataset.description;
       markSkills(selection);
     });
   }
   if (get("#flow-path")) {
-    const watch = new MutationObserver(updateFlow);
+    const watch = new MutationObserver(syncNexusRequestFlow);
     watch.observe(get("#flow-path"), {
       subtree: true,
       childList: true,
@@ -110,14 +110,14 @@ function enhanceGraphics() {
       attributeFilter: ["class", "aria-pressed", "data-replaying"],
     });
   }
-  async function activate(host) {
-    if (!allowed || !capable || instances.has(host) || attempted.has(host))
+  async function mountScene(host) {
+    if (!allowed || !browserSupportsWebGL || instances.has(host) || attemptedHosts.has(host))
       return;
-    attempted.add(host);
+    attemptedHosts.add(host);
     try {
-      const graphics = await load();
+      const graphics = await loadSceneBundle();
       if (!allowed) {
-        attempted.delete(host);
+        attemptedHosts.delete(host);
         return;
       }
       const instance = graphics.mount(
@@ -140,20 +140,20 @@ function enhanceGraphics() {
         return;
       }
       instances.set(host, instance);
-      if (host.dataset.scene === "nexus") updateFlow();
+      if (host.dataset.scene === "nexus") syncNexusRequestFlow();
       else if (choices.has(host.dataset.scene))
         instance.select(choices.get(host.dataset.scene));
     } catch {
-      attempted.delete(host);
+      attemptedHosts.delete(host);
       if (status)
         status.textContent =
           "3D could not load. The static illustrations are still available.";
     }
   }
   const visible = new Set();
-  function idleActivate(host) {
+  function mountWhenIdle(host) {
     const run = () => {
-      if (visible.has(host)) activate(host);
+      if (visible.has(host)) mountScene(host);
     };
     if (typeof requestIdleCallback === "function")
       requestIdleCallback(run, { timeout: 1000 });
@@ -169,25 +169,25 @@ function enhanceGraphics() {
             entry.target.dataset.scene === "core" &&
             document.readyState !== "complete"
           ) {
-            window.addEventListener("load", () => idleActivate(entry.target), {
+            window.addEventListener("load", () => mountWhenIdle(entry.target), {
               once: true,
             });
-          } else idleActivate(entry.target);
+          } else mountWhenIdle(entry.target);
         }
       }
     },
     { rootMargin: "65px 0px" },
   );
   hosts.forEach((host) => observer.observe(host));
-  function change(next) {
+  function setScenesEnabled(next) {
     allowed = next;
-    updateToggle();
-    if (allowed) visible.forEach(activate);
+    updateSceneToggle();
+    if (allowed) visible.forEach(mountScene);
     else
       for (const [host, instance] of instances) {
         instance.dispose();
         instances.delete(host);
-        attempted.delete(host);
+        attemptedHosts.delete(host);
       }
   }
   toggle?.addEventListener("click", () => {
@@ -195,13 +195,13 @@ function enhanceGraphics() {
     try {
       localStorage.setItem("portfolio-3d", requested ? "on" : "off");
     } catch {}
-    change(requested && eligible());
+    setScenesEnabled(requested && canEnableScenes());
   });
-  reduced.addEventListener("change", () => change(requested && eligible()));
-  updateToggle();
+  reduced.addEventListener("change", () => setScenesEnabled(requested && canEnableScenes()));
+  updateSceneToggle();
 }
 
-function setupRegression() {
+function setupRegressionExhibit() {
   const box = get("#regression-exhibit");
   if (!box) return;
   const slider = box.querySelector("input[type=range]");
@@ -294,7 +294,7 @@ function setupRegression() {
   draw();
 }
 
-function setupMotion() {
+function setupScrollAndPointerMotion() {
   const motion = gsap.matchMedia();
   motion.add("(prefers-reduced-motion: no-preference)", () => {
     const hero = get(".hero-copy h1");
@@ -359,22 +359,9 @@ function setupMotion() {
         },
       });
     }
-    const contact = get(".contact-mark");
-    if (contact)
-      gsap.fromTo(
-        contact,
-        { scale: 0.94, rotate: -5 },
-        {
-          scale: 1,
-          rotate: 0,
-          duration: 0.5,
-          clearProps: "transform",
-          scrollTrigger: { trigger: contact, start: "top 90%", once: true },
-        },
-      );
     const cleanups = [];
     for (const element of pointer.matches
-      ? document.querySelectorAll(".project-shot, .hero .button, .contact-mark")
+      ? document.querySelectorAll(".project-shot, .hero .button")
       : []) {
       const visual = element.closest(".project-shot")
         ? element.querySelector("img")
@@ -426,6 +413,6 @@ function setupMotion() {
   });
 }
 
-enhanceGraphics();
-setupRegression();
-setupMotion();
+setupInteractiveScenes();
+setupRegressionExhibit();
+setupScrollAndPointerMotion();
