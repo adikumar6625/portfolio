@@ -6,26 +6,26 @@ A static portfolio for backend engineering, full-stack work, and applied machine
 
 - Open `index.html` directly in a browser. The main content and project pages work without JavaScript.
 - For an HTTP preview, run `python -m http.server 8000` from this directory and open `http://localhost:8000`.
-- After editing `projects.js`, `config.js`, or the template, run `node scripts/build.cjs`. The generated HTML is included in the repository. Node is only needed for authoring and validation. To edit the visuals, run `npm ci` and then `npm run visuals` to regenerate the checked-in browser bundles. Use `npm run build` for the full deployable build.
+- After editing `src/projects.js`, `src/config.js`, or the template, run `node scripts/build.cjs`. The generated HTML is included in the repository. Node is only needed for authoring and validation. To edit the visuals, run `npm ci` and then `npm run visuals` to regenerate the checked-in browser bundles. Use `npm run build` for the full deployable build.
 - Run `node scripts/check.cjs` to verify generated page links, asset paths, metadata, and expected case-study links.
 
 ## Layout
 
 | File or directory                               | Purpose                                                                                   |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `projects.js`                                   | Project copy, metrics, technologies, screenshot metadata, and case-study sections         |
-| `config.js`                                     | Public profile links, optional email and résumé, and the eventual deployment URL          |
+| `src/projects.js`                                   | Project copy, metrics, technologies, screenshot metadata, and case-study sections         |
+| `src/config.js`                                     | Public profile links, optional email and résumé, and the eventual deployment URL          |
 | `scripts/build.cjs`                             | Generates the homepage, case studies, and domain-dependent SEO files                      |
 | `index.html`, `projects/*/index.html`           | Generated semantic pages                                                                  |
-| `app.js`, `scripts/theme-init.js`               | Navigation, theme preference, command palette, Nexus request flows, and screenshot viewer |
-| `style.css`                                     | Responsive layout, design tokens, and light and dark themes                               |
-| `images/`, `portrait-paper.webp`, `favicon.svg` | Project imagery and branding                                                              |
+| `src/app.js`, `scripts/theme-init.js`               | Navigation, theme preference, command palette, Nexus request flows, and screenshot viewer |
+| `src/style.css`                                     | Responsive layout, design tokens, and light and dark themes                               |
+| `images/` | Project imagery and branding                                                              |
 
 ## Update content
 
-Copy a project in `projects.js`, assign a unique URL-safe ID, and supply its summary, technologies, links, and case-study sections. Add real screenshots under `images/` and give each a descriptive caption. Use the project's documented metrics and clearly label conceptual illustrations. The build links the new case study from the homepage. Adjust the featured grid as the project collection grows.
+Copy a project in `src/projects.js`, assign a unique URL-safe ID, and supply its summary, technologies, links, and case-study sections. Add real screenshots under `images/` and give each a descriptive caption. Use the project's documented metrics and clearly label conceptual illustrations. The build links the new case study from the homepage. Adjust the featured grid as the project collection grows.
 
-Edit the homepage biography, experience, and education in `scripts/build.cjs`. Set GitHub, LinkedIn, or other approved public links in `config.js`. To replace the résumé, set the local path in `resume` and the reviewed public version in `publicResume` in `config.js`, then rebuild. Keep private contact details out of the public copy. Leave unavailable contact options blank. Theme colors, type, spacing, and animation tokens are in `style.css`.
+Edit the homepage biography, experience, and education in `scripts/build.cjs`. Set GitHub, LinkedIn, or other approved public links in `src/config.js`. To replace the résumé, set the local path in `resume` and the reviewed public version in `publicResume` in `src/config.js`, then rebuild. Keep private contact details out of the public copy. Leave unavailable contact options blank. Theme colors, type, spacing, and animation tokens are in `src/style.css`.
 
 ## Accessibility and interaction
 
@@ -35,7 +35,7 @@ The core content uses semantic HTML and remains available without JavaScript. Th
 
 Build the deployment artifact with `node scripts/build.cjs --stage`, then run `node scripts/check.cjs --stage`. Serve `dist/` locally with `python -m http.server 8000 --directory dist`. The build only includes generated pages, referenced public assets, and the email-only PDF. Publish `dist/` rather than exposing the working directory. The exact local PDF is ignored by Git and excluded from the artifact. If the exact PDF is unavailable in a fresh checkout, the local build uses the public PDF.
 
-- **Production URL:** Set `PORTFOLIO_SITE_URL` in the build environment or set `siteUrl` in `config.js` to the final HTTPS base URL. Include the repository path if there is one. The build generates canonical URLs, social image metadata, and a sitemap. If the URL is unavailable, preview builds omit domain-dependent metadata.
+- **Production URL:** Set `PORTFOLIO_SITE_URL` in the build environment or set `siteUrl` in `src/config.js` to the final HTTPS base URL. Include the repository path if there is one. The build generates canonical URLs, social image metadata, and a sitemap. If the URL is unavailable, preview builds omit domain-dependent metadata.
 - **GitHub Pages:** Upload the contents of `dist/` to a dedicated publishing branch, then select that branch and the root folder in Pages settings. The staged `.nojekyll` file bypasses Jekyll. Branch and plan requirements are described in the [GitHub Pages publishing docs](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 - **Vercel:** Import the repository after authorization. The included `vercel.json` installs locked dependencies, bundles the visual modules, stages and checks the build, and serves `dist/` as the output. Configure `PORTFOLIO_SITE_URL` for the Production environment. See [Vercel project configuration](https://vercel.com/docs/project-configuration).
 

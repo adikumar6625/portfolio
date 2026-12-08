@@ -14,7 +14,7 @@ let checked = 0;
 if (stage) {
   for (const item of [
     ".git",
-    "config.js",
+    "src/config.js",
     "README.md",
     "Microsoft",
     "documents/aditya-kumar-resume.pdf",
@@ -27,11 +27,11 @@ if (stage) {
   }
   assert.ok(fs.existsSync(path.join(root, ".nojekyll")));
 }
-for (const match of read(path.join(root, "style.css")).matchAll(
+for (const match of read(path.join(root, "src/style.css")).matchAll(
   /url\("([^"]+)"\)/g,
 )) {
   assert.ok(
-    fs.existsSync(path.join(root, match[1])),
+    fs.existsSync(path.resolve(root, "src", match[1])),
     "Missing stylesheet asset: " + match[1],
   );
   checked++;

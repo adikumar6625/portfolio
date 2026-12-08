@@ -3,10 +3,10 @@ const path = require("node:path");
 const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const projects = vm.runInNewContext(
-  fs.readFileSync(path.join(root, "projects.js"), "utf8") + "\nprojects;",
+  fs.readFileSync(path.join(root, "src/projects.js"), "utf8") + "\nprojects;",
 );
 const config = vm.runInNewContext(
-  fs.readFileSync(path.join(root, "config.js"), "utf8") + "\nprofile;",
+  fs.readFileSync(path.join(root, "src/config.js"), "utf8") + "\nprofile;",
 );
 const stage = process.argv.includes("--stage");
 const output = stage ? path.join(root, "dist") : root;
@@ -41,10 +41,10 @@ if (stage && fs.existsSync(output)) {
   fs.rmSync(output, { recursive: true });
 }
 const publicAssets = new Set([
-  "style.css",
+  "src/style.css",
   "visuals/cinematic.css",
-  "app.js",
-  "favicon.svg",
+  "src/app.js",
+  "images/favicon.svg",
   "visuals/generated/motion.min.js",
   "visuals/generated/scenes.min.js",
   "visuals/generated/gsap-LICENSE.txt",
@@ -172,7 +172,7 @@ function page({
     (project) => slug === "projects/" + project.id + "/",
   );
   const socialAsset = home
-    ? "portrait-paper.png"
+    ? "images/portrait-paper.png"
     : selectedProject.images?.[0]?.[0];
   const socialAlt = home
     ? "Portrait of Aditya Kumar"
@@ -231,15 +231,15 @@ ${socialImage ? `<meta property="og:image" content="${escape(socialImage)}">
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(description)}">
 ${absolute ? `<link rel="canonical" href="${escape(absolute)}"><meta property="og:url" content="${escape(absolute)}">` : ""}
-<link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml">
 <script>${bootTheme}</script>
 <link rel="preload" href="${prefix}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${prefix}fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}style.css">
+<link rel="stylesheet" href="${prefix}src/style.css">
 <link rel="stylesheet" href="${prefix}visuals/cinematic.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>
 <script type="application/json" id="project-commands">${JSON.stringify(projects.map((project) => ["Open " + project.title, prefix + "projects/" + project.id + "/index.html"])).replaceAll("<", "\\u003c")}</script>
-<script defer src="${prefix}app.js"></script>
+<script defer src="${prefix}src/app.js"></script>
 <script defer src="${prefix}visuals/generated/motion.min.js" data-scenes="${prefix}visuals/generated/scenes.min.js"></script>
 </head>
 <body data-home="${prefix}index.html">
@@ -337,7 +337,7 @@ const skillGroups = [
   ["Cloud deployment", "Render · Vercel", "nexus"],
   ["Architecture", "REST APIs · Microservices · API gateway", "nexus"],
 ];
-const portrait = optimizedImage("portrait-paper.png");
+const portrait = optimizedImage("images/portrait-paper.png");
 publicAssets.add(portrait);
 const hero = `<section id="top" class="hero">
     <div class="hero-copy">
