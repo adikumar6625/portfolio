@@ -61,6 +61,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../visuals/cinematic.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,6 +83,11 @@
       ]
     </script>
     <script defer src="../../app.js"></script>
+    <script
+      defer
+      src="../../visuals/generated/motion.js"
+      data-scenes="../../visuals/generated/scenes.js"
+    ></script>
   </head>
   <body data-home="../../index.html">
     <a class="skip" href="#main">Skip to content</a>
@@ -206,6 +212,56 @@
             closer to the taste profile. This example uses conceptual vectors.
           </p>
         </figure>
+        <section class="section exhibit" aria-labelledby="reel-map-title">
+          <header class="section-title">
+            <p class="label">Nearest Reel · Illustrative example</p>
+            <h2 id="reel-map-title">How a taste profile changes the ranking</h2>
+          </header>
+          <div class="scene exhibit-scene" data-scene="reel" aria-hidden="true">
+            <div class="scene-grid"></div>
+            <div class="network-fallback">
+              <span>Example profile</span><span>Film A</span><span>Film B</span
+              ><span>Film C</span>
+            </div>
+          </div>
+          <div
+            class="exhibit-controls links"
+            data-exhibit-controls="reel"
+            hidden
+          >
+            <button
+              class="utility"
+              id="scene-toggle"
+              type="button"
+              aria-label="Interactive 3D"
+              aria-pressed="false"
+              hidden
+            >
+              Enable 3D</button
+            ><span id="scene-status" class="sr-only" role="status"></span
+            ><button
+              class="utility"
+              type="button"
+              data-choice="story"
+              data-description="With genre and plot emphasized, Film A, Film B, and Film D are closer to this example profile."
+              aria-pressed="true"
+            >
+              Genre &amp; plot</button
+            ><button
+              class="utility"
+              type="button"
+              data-choice="people"
+              data-description="With cast and director emphasized, Film B, Film C, and Film E are closer to this example profile."
+              aria-pressed="false"
+            >
+              Cast &amp; director
+            </button>
+          </div>
+          <p class="exhibit-summary" data-exhibit-summary role="status">
+            With genre and plot emphasized, Film A, Film B, and Film D are
+            closer to this example profile.
+          </p>
+        </section>
         <div class="case-sections">
           <section>
             <h2>Problem and solution</h2>

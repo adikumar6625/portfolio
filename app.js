@@ -187,6 +187,7 @@ function setupArchitecture() {
   });
   function render(index) {
     clearInterval(timer);
+    delete path.dataset.replaying;
     selected = index;
     info.hidden = true;
     scenarios.forEach((control, i) =>
@@ -201,6 +202,8 @@ function setupArchitecture() {
       button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", () => {
         clearInterval(timer);
+        delete path.dataset.replaying;
+        nodes.forEach((node) => node.parentElement.classList.add("active"));
         inspect(i);
       });
       return button;
@@ -221,12 +224,16 @@ function setupArchitecture() {
       inspect(0);
       return;
     }
+    path.dataset.replaying = "true";
     nodes.forEach((node) => node.parentElement.classList.remove("active"));
     let index = 0;
     const advance = () => {
       nodes[index].parentElement.classList.add("active");
       inspect(index++);
-      if (index === nodes.length) clearInterval(timer);
+      if (index === nodes.length) {
+        clearInterval(timer);
+        delete path.dataset.replaying;
+      }
     };
     advance();
     timer = setInterval(advance, 480);

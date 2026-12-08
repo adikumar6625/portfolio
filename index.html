@@ -63,6 +63,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="visuals/cinematic.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -88,6 +89,11 @@
       ]
     </script>
     <script defer src="app.js"></script>
+    <script
+      defer
+      src="visuals/generated/motion.js"
+      data-scenes="visuals/generated/scenes.js"
+    ></script>
   </head>
   <body data-home="index.html">
     <a class="skip" href="#main">Skip to content</a>
@@ -141,12 +147,11 @@
     <main id="main" class="wrap" tabindex="-1">
       <section id="top" class="hero">
         <div class="hero-copy">
-          <p class="hero-name">Aditya Kumar</p>
-          <h1>
-            Building scalable systems.<br /><em
-              >Turning ideas into software.</em
-            >
-          </h1>
+          <div class="hero-profile">
+            <img src="portrait-paper.webp" alt="" width="64" height="64" />
+            <p class="hero-name">Aditya Kumar</p>
+          </div>
+          <h1><span>Building scalable</span><em>systems in motion.</em></h1>
           <p class="identity">
             Software Developer · Backend Engineering · Applied ML
           </p>
@@ -179,14 +184,26 @@
             >
           </div>
         </div>
-        <figure class="portrait-card">
-          <img
-            src="portrait-paper.webp"
-            alt="Aditya Kumar"
-            width="1254"
-            height="1254"
-            fetchpriority="high"
-          />
+        <figure class="core-panel">
+          <div class="scene core-scene" data-scene="core" aria-hidden="true">
+            <div class="scene-grid"></div>
+            <div class="fallback-core" aria-hidden="true">
+              <i></i><i></i><i></i><b></b>
+            </div>
+          </div>
+          <figcaption>
+            <span>Engineering core</span
+            ><button
+              class="utility"
+              id="scene-toggle"
+              type="button"
+              aria-label="Interactive 3D"
+              aria-pressed="false"
+              hidden
+            >
+              3D off</button
+            ><span id="scene-status" class="sr-only" role="status"></span>
+          </figcaption>
         </figure>
       </section>
       <section
@@ -433,6 +450,17 @@
             <p>Request-flow simulation</p>
             <div id="flow-controls" class="links"></div>
           </div>
+          <div
+            class="scene exhibit-scene nexus-scene"
+            data-scene="nexus"
+            aria-hidden="true"
+          >
+            <div class="scene-grid"></div>
+            <div class="network-fallback">
+              <span>Storefront</span><span>Gateway</span><span>Services</span
+              ><span>Data</span>
+            </div>
+          </div>
           <ol id="flow-path" class="flow-path">
             <li>React storefront</li>
             <li>API gateway</li>
@@ -512,77 +540,127 @@
           <p class="label">Languages, frameworks &amp; tools</p>
           <h2 id="skills-title">Technical skills</h2>
         </header>
-        <div class="skill-grid">
-          <article>
-            <h3>Languages</h3>
-            <p>C++ · C · Python · JavaScript</p>
-            <a href="projects/report-card/index.html"
-              >Report Card <span aria-hidden="true">↗</span></a
+        <div class="skills-exhibit">
+          <div
+            class="scene exhibit-scene"
+            data-scene="skills"
+            aria-hidden="true"
+          >
+            <div class="scene-grid"></div>
+            <div class="network-fallback">
+              <span>Languages</span><span>Architecture</span
+              ><span>Machine learning</span><span>Deployment</span>
+            </div>
+          </div>
+          <div
+            class="exhibit-controls links"
+            data-exhibit-controls="skills"
+            hidden
+          >
+            <button
+              class="utility"
+              type="button"
+              data-choice="nexus"
+              data-description="Nexus connects frontend, backend, databases, AI, deployment, and service architecture."
+              aria-pressed="true"
             >
-          </article>
-          <article>
-            <h3>Frontend</h3>
-            <p>HTML · CSS · React · Three.js</p>
-            <a href="projects/nearest-reel/index.html"
-              >Nearest Reel <span aria-hidden="true">↗</span></a
+              Nexus</button
+            ><button
+              class="utility"
+              type="button"
+              data-choice="report"
+              data-description="Report Card connects Python, data science, regression, backend APIs, and databases."
+              aria-pressed="false"
             >
-          </article>
-          <article>
-            <h3>Backend</h3>
-            <p>Node.js · Express · FastAPI · Flask</p>
-            <a href="projects/nexus/index.html"
-              >Nexus <span aria-hidden="true">↗</span></a
+              Report Card</button
+            ><button
+              class="utility"
+              type="button"
+              data-choice="reel"
+              data-description="Nearest Reel connects Python and JavaScript, frontend, backend APIs, and recommendation techniques."
+              aria-pressed="false"
             >
-          </article>
-          <article>
-            <h3>Databases</h3>
-            <p>PostgreSQL · MongoDB</p>
-            <a href="projects/nexus/index.html"
-              >Nexus <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <h3>Data science</h3>
-            <p>NumPy · Pandas · Matplotlib · Jupyter Notebook</p>
-            <a href="projects/report-card/index.html"
-              >Report Card <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <h3>Machine learning</h3>
-            <p>Scikit-learn · Linear regression · TF-IDF · Cosine similarity</p>
-            <a href="projects/report-card/index.html"
-              >Report Card <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <h3>AI & authentication</h3>
-            <p>Google Gemini API · JWT authentication</p>
-            <a href="projects/nexus/index.html"
-              >Nexus <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <h3>Tools & DevOps</h3>
-            <p>Git · GitHub · Docker · Docker Compose · VS Code</p>
-            <a href="projects/nexus/index.html"
-              >Nexus <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <h3>Cloud deployment</h3>
-            <p>Render · Vercel</p>
-            <a href="projects/nexus/index.html"
-              >Nexus <span aria-hidden="true">↗</span></a
-            >
-          </article>
-          <article>
-            <h3>Architecture</h3>
-            <p>REST APIs · Microservices · API gateway</p>
-            <a href="projects/nexus/index.html"
-              >Nexus <span aria-hidden="true">↗</span></a
-            >
-          </article>
+              Nearest Reel
+            </button>
+          </div>
+          <p class="exhibit-summary" data-exhibit-summary role="status">
+            Nexus connects frontend, backend, databases, AI, deployment, and
+            service architecture.
+          </p>
+          <div class="skill-grid" data-skill-grid>
+            <article data-skill-index="0">
+              <h3>Languages</h3>
+              <p>C++ · C · Python · JavaScript</p>
+              <a href="projects/report-card/index.html"
+                >Report Card <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="1">
+              <h3>Frontend</h3>
+              <p>HTML · CSS · React · Three.js</p>
+              <a href="projects/nearest-reel/index.html"
+                >Nearest Reel <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="2">
+              <h3>Backend</h3>
+              <p>Node.js · Express · FastAPI · Flask</p>
+              <a href="projects/nexus/index.html"
+                >Nexus <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="3">
+              <h3>Databases</h3>
+              <p>PostgreSQL · MongoDB</p>
+              <a href="projects/nexus/index.html"
+                >Nexus <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="4">
+              <h3>Data science</h3>
+              <p>NumPy · Pandas · Matplotlib · Jupyter Notebook</p>
+              <a href="projects/report-card/index.html"
+                >Report Card <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="5">
+              <h3>Machine learning</h3>
+              <p>
+                Scikit-learn · Linear regression · TF-IDF · Cosine similarity
+              </p>
+              <a href="projects/report-card/index.html"
+                >Report Card <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="6">
+              <h3>AI & authentication</h3>
+              <p>Google Gemini API · JWT authentication</p>
+              <a href="projects/nexus/index.html"
+                >Nexus <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="7">
+              <h3>Tools & DevOps</h3>
+              <p>Git · GitHub · Docker · Docker Compose · VS Code</p>
+              <a href="projects/nexus/index.html"
+                >Nexus <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="8">
+              <h3>Cloud deployment</h3>
+              <p>Render · Vercel</p>
+              <a href="projects/nexus/index.html"
+                >Nexus <span aria-hidden="true">↗</span></a
+              >
+            </article>
+            <article data-skill-index="9">
+              <h3>Architecture</h3>
+              <p>REST APIs · Microservices · API gateway</p>
+              <a href="projects/nexus/index.html"
+                >Nexus <span aria-hidden="true">↗</span></a
+              >
+            </article>
+          </div>
         </div>
       </section>
       <section class="section" id="education" aria-labelledby="education-title">
@@ -595,7 +673,14 @@
             <p class="label">2024–2028 · Expected</p>
             <h3>Birla Institute of Technology, Mesra</h3>
             <p>B.Tech. in Computer Science and Engineering</p>
-            <p><strong>9.45/10</strong> CGPA</p>
+            <p>
+              <strong
+                ><span class="sr-only">9.45</span
+                ><span data-count="9.45" aria-hidden="true">9.45</span
+                >/10</strong
+              >
+              CGPA
+            </p>
             <p>
               Coursework: Data Structures &amp; Algorithms, Object-Oriented
               Programming, Data Analysis, and Computer Networks.
@@ -606,7 +691,11 @@
           <article>
             <h3>Achievements</h3>
             <ul class="highlights">
-              <li>500+ data structures and algorithms problems solved</li>
+              <li>
+                <span class="sr-only">500</span
+                ><span data-count="500" aria-hidden="true">500</span>+ data
+                structures and algorithms problems solved
+              </li>
               <li>
                 Participated in HackOn with Amazon 6.0 and Smart India Hackathon
                 2025.
@@ -675,6 +764,7 @@
           <p class="label">Contact</p>
           <h2 id="contact-title">Let’s talk software</h2>
         </header>
+        <div class="contact-mark" aria-hidden="true">AK</div>
         <p class="lede">
           I’m interested in software engineering internships and conversations
           about backend systems and applied machine learning.

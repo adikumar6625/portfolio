@@ -1,0 +1,17 @@
+{
+  "name": "aditya-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "visuals": "node scripts/build-visuals.cjs",
+    "build": "npm run visuals && node scripts/build.cjs --stage && node scripts/check.cjs --stage",
+    "preview": "node scripts/build.cjs && node scripts/check.cjs"
+  }
+}

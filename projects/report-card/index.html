@@ -61,6 +61,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../visuals/cinematic.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,6 +83,11 @@
       ]
     </script>
     <script defer src="../../app.js"></script>
+    <script
+      defer
+      src="../../visuals/generated/motion.js"
+      data-scenes="../../visuals/generated/scenes.js"
+    ></script>
   </head>
   <body data-home="../../index.html">
     <a class="skip" href="#main">Skip to content</a>
@@ -198,6 +204,55 @@
           </dl>
           <p>Seven inputs → standardized features → predicted score</p>
         </figure>
+        <section
+          class="section exhibit"
+          id="regression-exhibit"
+          aria-labelledby="regression-title"
+        >
+          <header class="section-title">
+            <p class="label">Report Card · Illustrative example</p>
+            <h2 id="regression-title">What a regression slope tells you</h2>
+          </header>
+          <p class="lede">
+            Change the slope to see how predictions move relative to example
+            observations. This illustration does not change or retrain the
+            Report Card model.
+          </p>
+          <div class="regression-fallback">
+            <p>
+              <strong
+                >Predicted score = intercept + slope × feature value.</strong
+              >
+            </p>
+            <p>
+              The slope describes how much the predicted score changes when the
+              feature increases by one unit. A residual is the difference
+              between the observed and predicted score.
+            </p>
+          </div>
+          <canvas
+            class="regression-canvas"
+            hidden
+            role="img"
+            aria-label="Illustrative regression plot with nine sample observations and an adjustable fitted line."
+          ></canvas>
+          <div class="regression-controls" hidden>
+            <div class="regression-heading">
+              <label for="regression-slope">Illustrative slope</label
+              ><output for="regression-slope">6.8 points per unit</output>
+            </div>
+            <input
+              id="regression-slope"
+              type="range"
+              min="2"
+              max="10"
+              step=".1"
+              value="6.8"
+            /><label class="residuals"
+              ><input type="checkbox" checked /> Show residuals</label
+            >
+          </div>
+        </section>
         <div class="case-sections">
           <section>
             <h2>Problem and solution</h2>
